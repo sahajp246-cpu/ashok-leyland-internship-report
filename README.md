@@ -14,7 +14,7 @@ Open `http://localhost:8000/`. The site uses Three.js modules from jsDelivr. Its
 
 ## GitHub Pages deployment
 
-The workflow in `.github/workflows/deploy.yml` publishes this folder to GitHub Pages after a push to `main`. In the repository’s **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. Then push to `main` or run the workflow manually. GitHub will show the published URL in the Pages settings and workflow summary.
+The workflow in `.github/workflows/deploy.yml` can publish this folder to GitHub Pages when run manually. GitHub Pages is disabled for the current private repository on this account plan. To deploy, first obtain approval to expose the report and its full transcripts publicly, then make the repository public (or upgrade to a plan that supports Pages for private repositories). In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**, then run the workflow from **Actions**. GitHub will show the published URL in Pages settings and the workflow summary.
 
 The repository contains the report and its complete supplied report transcripts. Keep the repository private unless the report owner and mentor approve public sharing. The 3D bus is a generic CC0 city-bus asset, not an Ashok Leyland model. See `10-Third-Party-Notices.md`.
 
