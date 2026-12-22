@@ -82,3 +82,9 @@ Below 680 px, navigation controls shrink without reducing tap target height for 
 ### My Learnings tool rack
 
 A compact learning rack names Sika Cleaner 011, Sika Primer 207, Sikaflex 263 Black, Sika 258 EP Black, Fevicol SP-05 / SP-5 (source-board spelling requires confirmation), a rivet gun and a torque wrench. It summarizes each item’s reported purpose and keeps SDS/PPE/current SOP language visible. The rack must not become a chemical handling procedure or claim an unverified exact brand variant.
+
+## Revision 5 — continuous scroll progress and lower-latency motion
+
+Window installation at My Department Stage 2 and the Other Departments Trim Line beat now follows continuous scroll progress inside the active card. Seats retain the original six-seat longitudinal row geometry; at My Department Stage 7 they descend into the cabin with staggered offsets, then settle at their original seat coordinates. The 3D module springs components toward the scroll-derived position; reverse scrolling reverses installation. Camera travel uses eased interpolation with no idle yaw wobble. Each scene pauses rendering while outside the viewport, and compact devices use a lower pixel ratio, disable canvas antialiasing and omit dynamic shadows to reduce load.
+
+Keep the visual inspection loop focused on timing: component motion should start near the beginning of the card, be legible through its middle, and finish before the next stage. Check reverse scrolling, direct stage-button jumps, slow scroll and fast scroll on both scenes. Do not add an independent autoplay clock.

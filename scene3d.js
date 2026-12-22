@@ -46,8 +46,8 @@ function makeBus(scene,kind){
 function makeScene(el,kind){
  if(!el)return null;
  el.classList.add('has-3d');const canvas=document.createElement('canvas');canvas.className='three-canvas';canvas.setAttribute('aria-hidden','true');el.prepend(canvas);
- let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});}catch{return null;}
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ const compact=matchMedia('(max-width:680px)').matches;let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:!compact,alpha:true,powerPreference:'low-power'});}catch{return null;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact?1.1:1.4));renderer.shadowMap.enabled=!compact;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x070707);scene.fog=new THREE.Fog(0x070707,18,42);
  scene.add(new THREE.HemisphereLight(0xffffff,0x252525,2.2));const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(5,9,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);const rim=new THREE.DirectionalLight(0xffffff,1.8);rim.position.set(-7,5,-5);scene.add(rim);
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),material(0x101010,.8,0));ground.rotation.x=-Math.PI/2;ground.position.y=-.02;ground.receiveShadow=true;scene.add(ground);
@@ -57,7 +57,8 @@ function makeScene(el,kind){
  const realBus=new THREE.Group();realBus.position.y=1.55;realBus.visible=false;scene.add(realBus);let realLoaded=false;
  const ktx2=new KTX2Loader().setTranscoderPath('./basis/').detectSupport(renderer);const gltfLoader=new GLTFLoader();gltfLoader.setKTX2Loader(ktx2);gltfLoader.setMeshoptDecoder(MeshoptDecoder);gltfLoader.load('./city-bus-cc0.glb',g=>{const root=g.scene;const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());const center=bounds.getCenter(new THREE.Vector3());root.position.sub(center);const fit=Math.min(6.2/Math.max(size.x,size.z),2.35/size.y);root.scale.setScalar(fit);root.rotation.y=Math.abs(size.z)>Math.abs(size.x)?Math.PI/2:0;root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const mats=Array.isArray(o.material)?o.material:[o.material];o.material=mats.map(src=>{const mat=src.clone();if(mat.color){const c=mat.color,r=.2126*c.r+.7152*c.g+.0722*c.b;c.setRGB(r,r,r);}mat.roughness=Math.max(mat.roughness??.5,.32);return mat;});}});realBus.add(root);realLoaded=true;realBus.visible=true;el.dataset.modelSource='tevy-cc0-generic';},undefined,e=>{realLoaded=false;el.dataset.modelSource='procedural-fallback';el.dataset.modelError=e?.message||String(e);});
  const camera=new THREE.PerspectiveCamera(40,1,.1,100);let target=new THREE.Vector3(0,0,0),desiredPos=new THREE.Vector3(11,7,13);camera.position.copy(desiredPos);
- const state={step:kind==='trim'?1:0,kind,model,camera,scene,renderer,el,canvas,target,desiredPos,autoAngle:0,desiredYaw:0,assemblyProgress:0};
+ const state={step:kind==='trim'?1:0,kind,model,camera,scene,renderer,el,canvas,target,desiredPos,autoAngle:0,desiredYaw:0,assemblyProgress:0,inView:false};
+ const visibilityObserver=new IntersectionObserver(entries=>{state.inView=entries[0]?.isIntersecting||false;},{rootMargin:'120px'});visibilityObserver.observe(el);
  function reveal(){const n=state.step,m=model;if(kind==='trim'){
   m.chassis.visible=true;m.mechanical.visible=false;m.trim.visible=n>=2;m.roof.visible=n<3||(n>=5&&n!==7);m.roofGlass.visible=n<3||(n>=5&&n!==7);m.paintCoat.visible=n>=5;
   m.wheels.visible=true;
@@ -66,21 +67,21 @@ function makeScene(el,kind){
   const full=n>=5; m.chassis.visible=n>=2; m.mechanical.visible=full; m.body.visible=n>=4;
  }
  }
- state.update=n=>{state.step=n;reveal();const yawMap=kind==='trim'?{1:-.18,2:.42,3:1.08,4:1.72,5:2.36,6:3.02,7:3.72,8:4.35,9:5.02}:{1:-.4,2:.28,3:.84,4:1.48,5:2.14,6:2.88,7:3.5,8:4.25,9:5.05};state.desiredYaw=yawMap[n]??0;model.bus.rotation.y=state.desiredYaw;realBus.rotation.y=state.desiredYaw;
+ state.update=(n,p=1)=>{state.step=n;reveal();const yawMap=kind==='trim'?{1:-.18,2:.42,3:1.08,4:1.72,5:2.36,6:3.02,7:3.72,8:4.35,9:5.02}:{1:-.4,2:.28,3:.84,4:1.48,5:2.14,6:2.88,7:3.5,8:4.25,9:5.05};state.desiredYaw=yawMap[n]??0;
   // Stage 1: mat slides into the floor; Stage 2: glazing flies in; Stage 7: seats drop and lock.
   const progress=kind==='trim'?n:Math.max(0,n-2);state.assemblyProgress=progress;
-  model.windows.forEach((part,i)=>{const active=kind==='trim'?n>=2:n>=7;part.visible=active;const trigger=kind==='trim'?n-1:n-6;part.userData.progress=active?Math.max(0,Math.min(1,(trigger-.25)*1.3-i*.11)):0;});
-  model.seats.forEach((part,i)=>{const active=n>=7;part.visible=active;part.userData.progress=active?Math.max(0,Math.min(1,(n-6.15)*1.3-i*.10)):0;});
+  model.windows.forEach((part,i)=>{const active=kind==='trim'?n>=2:n>=7;part.visible=active;const amount=kind==='trim'?(n===2?p:n>2?1:0):n>=7?1:0;part.userData.progress=active?Math.max(0,Math.min(1,amount*1.55-i*.075)):0;});
+  model.seats.forEach((part,i)=>{const active=n>=7;part.visible=active;const amount=n===7?p:n>7?1:0;part.userData.progress=active?Math.max(0,Math.min(1,amount*1.55-i*.075)):0;});
  };
  state.setCamera=name=>{const poses={top:[[0,19,.01],[0,0,0]],threequarter:[[9,7,13],[0,0,0]],interior:[[-2,7,10],[0,0,0]],front:[[13,6,.2],[.2,0,0]],side:[[-1.6,6,18],[0,0,0]],pit:[[-2,1.7,10],[0,0,0]],road:[[12,8,14],[0,0,0]]};const p=poses[name]||poses.threequarter;state.desiredPos.set(...p[0]);state.target.set(...p[1]);camera.up.set(0,name==='top'?0:1,name==='top'?-1:0);const shell=model.body.children[0];if(name==='interior'){shell.material.transparent=true;shell.material.opacity=.22;shell.material.depthWrite=false;}else{shell.material.transparent=false;shell.material.opacity=1;shell.material.depthWrite=true;}};
  reveal();const resize=()=>{const r=el.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(el);resize();
- let last=0;renderer.setAnimationLoop(t=>{if(!el.isConnected){renderer.setAnimationLoop(null);return;}const f=Math.min(.08,(t-last)/1000||.016);last=t;if(!reduceMotion&&!document.body.classList.contains('reduce')){camera.position.lerp(state.desiredPos,1-Math.exp(-f*2.2));camera.lookAt(state.target);const pulse=Math.sin(t*.006)*.012;model.bus.rotation.y+=(state.desiredYaw-model.bus.rotation.y)*.075+pulse*.004;if(realLoaded)realBus.rotation.y+=(state.desiredYaw-realBus.rotation.y)*.075+pulse*.004;}
+ let last=0;renderer.setAnimationLoop(t=>{if(!el.isConnected){renderer.setAnimationLoop(null);visibilityObserver.disconnect();return;}if(!state.inView)return;const f=Math.min(.08,(t-last)/1000||.016);last=t;if(!reduceMotion&&!document.body.classList.contains('reduce')){camera.position.lerp(state.desiredPos,1-Math.exp(-f*3.6));camera.lookAt(state.target);model.bus.rotation.y+=(state.desiredYaw-model.bus.rotation.y)*(1-Math.exp(-f*4.8));if(realLoaded)realBus.rotation.y+=(state.desiredYaw-realBus.rotation.y)*(1-Math.exp(-f*4.8));}
   // Spring each part toward its stage-derived endpoint for an actual attachment motion.
-  for(const [parts,axis] of [[model.windows,'window'],[model.seats,'seat']])for(const part of parts){const goal=part.userData.progress??0;const current=part.userData.current??0;const next=reduceMotion||document.body.classList.contains('reduce')?goal:current+(goal-current)*(1-Math.exp(-f*5));part.userData.current=next;part.position.copy(part.userData.spawn).lerp(part.userData.target,next);if(axis==='window')part.rotation.y=(1-next)*((part.id%2)?-.7:.7);else part.rotation.x=(1-next)*.28;}
+  for(const [parts,axis] of [[model.windows,'window'],[model.seats,'seat']])for(const part of parts){const goal=part.userData.progress??0;const current=part.userData.current??0;const next=reduceMotion||document.body.classList.contains('reduce')?goal:current+(goal-current)*(1-Math.exp(-f*8));part.userData.current=next;part.position.copy(part.userData.spawn).lerp(part.userData.target,next);if(axis==='window')part.rotation.y=(1-next)*((part.id%2)?-.7:.7);else part.rotation.x=(1-next)*.28;}
  renderer.render(scene,camera);});return state;
 }
 const trim=makeScene(document.querySelector('#trimVisual'),'trim');const build=makeScene(document.querySelector('.other-visual'),'build');
-window.updateThreeTrim=n=>{if(!trim)return;trim.update(n);trim.setCamera(({1:'top',2:'threequarter',3:'interior',4:'front',5:'interior',6:'front',7:'top',8:'pit',9:'front'})[n]);};
+window.updateThreeTrim=(n,p=1)=>{if(!trim)return;trim.update(n,p);trim.setCamera(({1:'top',2:'threequarter',3:'interior',4:'front',5:'interior',6:'front',7:'top',8:'pit',9:'front'})[n]);};
 window.updateThreeBuild=n=>{if(!build)return;build.update(n);build.setCamera(({1:'top',2:'threequarter',3:'side',4:'interior',5:'threequarter',6:'side',7:'interior',8:'front',9:'road'})[n]);};window.updateThreeTrim(1);window.updateThreeBuild(1);
 window.addEventListener('beforeunload',()=>{for(const s of scenes)s.renderer.dispose();});
 
