@@ -1,0 +1,829 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071522"><title>Sahaj’s Report | Ashok Leyland internship</title><meta name="description" content="Interactive internship report on bus manufacturing and the Trim Line."><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script><style>
+:root{--bg:#071522;--panel:#102638;--line:#36556a;--text:#f4f4ef;--muted:#b4c2c9;--yellow:#f7cb55;--cyan:#80d8e5;--green:#79dfa6;--max:1160px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.56 system-ui,Segoe UI,sans-serif}a{color:inherit}button{font:inherit;color:inherit}.skip{position:fixed;top:-60px;z-index:99;background:var(--yellow);color:#111;padding:12px}.skip:focus{top:5px}.top{position:sticky;top:0;z-index:10;background:#071522ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}nav{max-width:var(--max);margin:auto;min-height:65px;padding:0 20px;display:flex;align-items:center;gap:20px}.brand{font-weight:900;text-decoration:none;letter-spacing:.07em}.links{margin-left:auto;display:flex;gap:8px}.links a,.motion,.hamb{border:0;background:transparent;padding:9px 11px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.85rem}.links a:hover,.motion:hover{background:#ffffff12;color:white}.motion{border:1px solid var(--line)}.hamb{display:none}.wrap{max-width:var(--max);margin:auto;padding:0 22px}.eyebrow{color:var(--cyan);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.hero{min-height:91svh;display:grid;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 76% 45%,#19435a,#0a2234 38%,#071522 73%);position:relative}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#8ac8df0a 1px,transparent 1px),linear-gradient(90deg,#8ac8df0a 1px,transparent 1px);background-size:52px 52px}.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}.hero h1{font-size:clamp(3.8rem,9vw,7rem);line-height:.9;letter-spacing:-.075em;margin:.2em 0}.hero p,.intro{color:var(--muted);max-width:620px}.cta{display:inline-block;background:var(--yellow);color:#111b21;padding:13px 19px;border-radius:40px;text-decoration:none;font-weight:850;margin-top:12px}.art{height:280px;display:grid;place-items:center}.art svg{width:100%;filter:drop-shadow(0 0 25px #80d8e555)}.art path,.art rect,.art circle{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s ease forwards}.art .thin{stroke:#e7f6f4;stroke-width:1}.stamp{position:absolute;bottom:15px;right:0;color:var(--cyan);border:1px solid #80d8e555;padding:10px;border-radius:10px;background:#071522dd}@keyframes draw{to{stroke-dashoffset:0}}.section{padding:88px 0;border-top:1px solid #ffffff10}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.section h2{font-size:clamp(2.5rem,5vw,4.4rem);letter-spacing:-.055em;line-height:1;margin:.2em 0}.intro{max-width:590px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.project{border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(145deg,#122d40,#0b1e2d)}.card h3{margin:0 0 8px}.card p,.project p{color:var(--muted);margin:.3em 0}.banner{padding:35px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(110deg,#15374b,#0b1e2c);margin:22px 0;display:flex;justify-content:space-between;gap:25px;align-items:center}.banner strong{font-size:clamp(1.5rem,3.3vw,2.5rem);line-height:1.1;display:block}.banner p{color:var(--muted)}.stats{display:flex;gap:18px;flex-wrap:wrap}.stat{border-left:2px solid var(--yellow);padding-left:10px}.stat b{display:block;font-size:1.6rem}.stat span,.fine{color:var(--muted);font-size:.8rem}.note{background:#392c16;border:1px solid #8a6730;color:#f4d89a;border-radius:10px;padding:12px 15px;font-size:.82rem}.project-grid,.two{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.before{color:#f1a894}.after{color:var(--green)}.chip{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;margin:8px 4px 0 0;font-size:.74rem;color:var(--yellow)}details{border:1px solid var(--line);border-radius:14px;background:#0d2233;margin:12px 0;overflow:hidden}summary{padding:17px;cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between}summary:after{content:'＋';color:var(--yellow)}details[open]>summary:after{content:'−'}.body{padding:0 18px 18px;color:var(--muted)}.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.pillar{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.pillar b{display:block;color:var(--yellow);font-size:.7rem;text-transform:uppercase}.pillar span{font-weight:750}
+/* foreground cards scroll past an evolving sticky bus */.scene{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px;align-items:start}.visual{height:calc(100svh - 82px);min-height:440px;position:sticky;top:72px;border:1px solid #34576b;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#214e64,#0a1b2b 70%);box-shadow:0 24px 65px #0005}.visual:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 95%,#80d8e51c 95%),linear-gradient(90deg,transparent 95%,#80d8e51c 95%);background-size:40px 40px}.vtitle,.counter{position:absolute;z-index:2;top:15px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}.vtitle{left:16px;color:#b8e4e8}.skip-scene{position:absolute;right:12px;top:42px;z-index:4;border:1px solid var(--line);border-radius:7px;background:#071522df;padding:6px 9px;font-size:.7rem;text-decoration:none}.counter{right:16px;color:var(--yellow)}.bus{position:absolute;left:5%;width:90%;top:28%;transition:transform .55s}.bus svg{width:100%}.shell{fill:#e5eee8;stroke:#071522;stroke-width:5}.window{fill:#17384d;stroke:#071522;stroke-width:4}.part{opacity:0;transition:opacity .4s}.part.on{opacity:1}.wheel{fill:#07111b;stroke:#b9cbd0;stroke-width:4}.hub{fill:var(--yellow)}.floor{position:absolute;bottom:18%;left:7%;right:7%;height:2px;background:var(--cyan);box-shadow:0 0 22px #80d8e5}.worker{position:absolute;z-index:3;left:42%;top:43%;width:90px;opacity:0;transform:scale(.7);transition:opacity .4s,transform .4s;pointer-events:none}.worker.on{opacity:1;transform:scale(1)}.application{position:absolute;z-index:3;top:31%;left:50%;transform:translateX(-50%);display:none;background:#090909;border:1px solid #eee;border-radius:6px;padding:7px 10px;font-size:.72rem;letter-spacing:.05em}.visual.topview .application{display:block;animation:assemble .5s ease both}.worker.on .arms{transform-box:fill-box;transform-origin:center;animation:applyMotion .65s ease-in-out infinite alternate}.part[data-part="1"].on rect{transform-box:fill-box;transform-origin:left;animation:matUnroll 1.15s .35s ease-out both}@keyframes applyMotion{to{transform:translateY(4px) rotate(-5deg)}}@keyframes matUnroll{from{transform:scaleX(.08)}to{transform:scaleX(1)}}.visual.topview .bus{transform:rotateX(58deg) rotateZ(-4deg) scale(.92)!important;top:35%}.visual.topview .worker{left:47%;top:49%}.caption{position:absolute;bottom:14px;left:14px;right:14px;background:#061522eF;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:.8rem}.stage{min-height:94svh;display:flex;align-items:center;padding:50px 0;border-bottom:1px solid #ffffff12}.stage article{padding:clamp(20px,4vw,38px);border:1px solid var(--line);border-radius:20px;background:#102638f5;box-shadow:0 20px 60px #0005;transition:border-color .3s}.stage article.active{border-color:var(--cyan)}.stage h3{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.05;margin:10px 0}.stage p,.stage li{color:#d0dcde}.stage-no{font-size:.75rem;letter-spacing:.14em;color:var(--yellow);text-transform:uppercase;font-weight:850}.source{font-size:.76rem;color:#9db1b7;border-left:2px solid var(--yellow);padding-left:10px}.stage-nav{display:flex;gap:5px;flex-wrap:wrap;margin-top:16px}.stage-nav button{background:#091b29;border:1px solid var(--line);padding:6px 9px;border-radius:7px;cursor:pointer}.stage-nav button[aria-current=true]{color:var(--yellow);border-color:var(--yellow)}
+.build-step{position:relative;z-index:2;min-height:69svh;display:flex;align-items:center}.build-card{max-width:470px;padding:22px;border:1px solid var(--line);border-radius:17px;background:#102638f2;box-shadow:0 20px 60px #0005}.other-visual{height:calc(100svh - 82px);min-height:440px;position:sticky;top:72px;border:1px solid #34576b;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#214e64,#0a1b2b 70%)}.build-bus{position:absolute;top:30%;left:10%;width:80%;transition:transform .45s}.build-bus svg{width:100%}.bp{opacity:0;transition:opacity .4s}.bp.on{opacity:1}.shops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.shop-title{display:block;color:var(--yellow);letter-spacing:.12em;font-size:.72rem}.shop-name{font-size:1.4rem}.footer{padding:42px 0;border-top:1px solid #ffffff19;color:var(--muted);font-size:.82rem}.reveal{opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s}.reveal.visible{opacity:1;transform:none}body.reduce *,body.reduce *:before,body.reduce *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}@media(max-width:800px){.links{display:none;position:absolute;top:65px;left:0;right:0;background:#071522f8;padding:12px;flex-direction:column}.links.open{display:flex}.hamb{display:block;margin-left:auto}.hero-grid{grid-template-columns:1fr}.art{height:210px}.grid{grid-template-columns:1fr 1fr}.scene{grid-template-columns:1fr;gap:0}.visual,.other-visual{grid-row:1;height:43svh;min-height:290px;top:68px;z-index:1}.stage{grid-row:2;min-height:84svh;padding:35px 0}.project-grid{grid-template-columns:1fr}.shops{grid-template-columns:1fr}.pillars{grid-template-columns:1fr 1fr}.banner{display:block}.build-step{min-height:60svh}}@media(max-width:520px){.wrap{padding:0 16px}.section{padding:65px 0}.grid,.two{grid-template-columns:1fr}.visual,.other-visual{height:38svh;min-height:250px}.stage{min-height:85svh}.bus{top:24%}.hero h1{font-size:16vw}.art{height:165px}.head{display:block}.intro{margin-top:12px}.stats{gap:12px}}.progress{height:3px;background:#173348}.progress span{display:block;background:var(--yellow);height:100%;width:0}
+/* revised monochrome blueprint system */
+:root{--bg:#050505;--panel:#111;--line:#555;--text:#f4f4f0;--muted:#bcbcbc;--yellow:#fff;--cyan:#ddd;--green:#fff;--max:1160px}body{background-color:#050505;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:28px 28px}.top{background:#050505ed;border-color:#444}.hero{background:radial-gradient(ellipse at 76% 45%,#292929,#111 38%,#050505 73%)}.hero:before{background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:32px 32px}.card,.project,.stage article,.build-card,details{background:#0a0a0af2;border-color:#555}.banner{background:linear-gradient(110deg,#1a1a1a,#090909);border-color:#666}.note{background:#171717;border-color:#888;color:#eee}.eyebrow,.chip,.counter,.shop-title,.pillar b{color:#f5f5f5}.cta{background:#f5f5f5;color:#070707}.progress span{background:#f4f4f4}.floor{background:#ddd;box-shadow:0 0 20px #fff5}.shell{fill:#e4e4e4}.window{fill:#202020}.hub{fill:#fff}.before,.after{color:#eee}.stage article.active{border-color:#eee}.three-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}.visual.has-3d>.bus,.other-visual.has-3d>.build-bus{opacity:.035}.worker,.application,.vtitle,.counter,.caption,.skip-scene{z-index:3}.visual,.other-visual{background-color:#080808;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px),radial-gradient(ellipse at 50% 55%,#252525,#080808 72%);background-size:32px 32px,32px 32px,auto}.scene{display:block;position:relative}.visual,.other-visual{width:calc(100% + 44px);height:calc(100svh - 66px);min-height:520px;max-height:none;position:sticky;top:66px;margin-left:-22px;border:0;border-block:1px solid #555;border-radius:0;z-index:0;box-shadow:none}.visual:before,.other-visual:before{background-size:32px 32px}.scene #stageCards,.scene #buildCards{position:relative;z-index:2;margin-top:calc(-100svh + 75px)}.stage{min-height:100svh;padding:8vh 0;justify-content:flex-start}.stage article{width:min(550px,70vw);backdrop-filter:blur(6px);background:#080808dc}.build-step{min-height:95svh}.build-card{width:min(510px,70vw);backdrop-filter:blur(6px);background:#080808e8}.scene .caption{background:#050505ed;border-color:#777}.bus{transform-style:preserve-3d;perspective:1100px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.bus svg{filter:drop-shadow(0 18px 28px #fff2);transition:filter .4s}.part.on{animation:assemble .55s cubic-bezier(.2,.9,.3,1) both}.bp.on{animation:assemble .55s ease both}@keyframes assemble{from{opacity:0;transform:translateY(-15px) scale(.96)}to{opacity:1;transform:none}}.visual.cam-top .bus{transform:rotateX(60deg) rotateZ(-3deg) scale(.93)}.visual.cam-interior .bus{transform:translateX(-4%) scale(1.36);filter:drop-shadow(0 0 24px #fff4)}.visual.cam-front .bus{transform:rotateY(58deg) scale(1.12)}.visual.cam-threequarter .bus{transform:rotateY(24deg) rotateZ(-1deg) scale(1.05)}.visual.cam-pit .bus{transform:rotateX(-27deg) translateY(-5%) scale(1.08)}.visual.cam-side .bus{transform:rotateY(0) rotateX(0) scale(1)}.other-visual.cam-top .build-bus{transform:rotateX(55deg) scale(.94)}.other-visual.cam-threequarter .build-bus{transform:rotateY(22deg) scale(1.05)}.other-visual.cam-interior .build-bus{transform:scale(1.32)}.other-visual.cam-front .build-bus{transform:rotateY(60deg) scale(1.1)}.other-visual.cam-side .build-bus{transform:none}.other-visual.road-ready .build-bus{transform:translateX(25%) scale(.88)}.other-visual.road-ready:after{content:"→ ROAD";position:absolute;right:4%;bottom:20%;font-size:.8rem;letter-spacing:.2em;color:#eee}.visual.topview .worker{left:48%;top:45%;width:100px}.worker svg{filter:grayscale(1) drop-shadow(0 0 12px #fff)}.art svg,.bus svg,.build-bus svg{filter:grayscale(1) contrast(1.05)}.skip-scene{background:#080808;border-color:#888}input[type=range]{accent-color:#fff}.links a,.motion{color:#ccc}.shop-button:hover,.shop-button:focus-visible{border-color:#fff}
+@media(max-width:800px){.visual,.other-visual{height:calc(100svh - 66px);min-height:430px}.scene #stageCards,.scene #buildCards{margin-top:calc(-100svh + 75px)}.stage{min-height:100svh;justify-content:center}.stage article,.build-card{width:min(100%,560px);background:#050505e8}.build-step{min-height:100svh}.visual .bus{top:28%}}
+@media(max-width:520px){.visual,.other-visual{height:calc(100svh - 66px);min-height:420px}.scene #stageCards,.scene #buildCards{margin-top:calc(-100svh + 70px)}.stage{padding:9vh 0}.stage article,.build-card{width:100%}.visual .bus{top:29%;width:100%;left:0}.visual.topview .bus{top:36%}.worker{width:72px}.visual .caption{bottom:12px}}
+.visual,.other-visual{width:calc(100% + 44px);margin-left:-22px}
+/* Complete-report disclosures and live process cues */
+details.shop-detail,details.dept-detail,details.stage-report,details.tool-guide,details.source-transcript{border:1px solid #626262;background:#080808ef;margin:12px 0;padding:0;overflow:hidden}details.shop-detail>summary,details.dept-detail>summary,details.stage-report>summary,details.tool-guide>summary,details.source-transcript>summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:700;display:flex;justify-content:space-between;gap:18px;align-items:center;background:linear-gradient(100deg,#1c1c1c,#080808);border-bottom:1px solid #3f3f3f}details summary::-webkit-details-marker{display:none}details summary:after{content:'+';font-size:1.25rem;color:#fff}details[open]>summary:after{content:'−'}details summary:focus-visible{outline:2px solid white;outline-offset:-3px}.shop-detail>summary span{font-size:1.6rem;letter-spacing:.08em;text-transform:uppercase}.shop-detail>summary small{color:#bdbdbd}.shop-content{padding:10px 14px 18px}.dept-detail{margin:10px 0}.dept-body,.stage-report-body{padding:18px 22px;color:#eee;line-height:1.68}.dept-body ol,.stage-report-body ul,.stage-report-body ol{padding-left:1.4rem}.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:16px}.detail-card{border:1px solid #444;padding:14px;background:#101010}.detail-card h4,.stage-report-body h4{margin:0 0 8px;color:#fff}.detail-card p{margin:0;color:#ccc}.source-transcript{margin-top:20px}.source-transcript pre{max-height:60vh;overflow:auto;white-space:pre-wrap;word-break:normal;padding:20px;line-height:1.55;color:#dedede;font:.9rem/1.6 ui-monospace,Consolas,monospace}.stage-report{margin:18px 0}.stage-report>summary{padding:12px 15px;font-size:.88rem}.shops{grid-template-columns:1fr;gap:12px}.op-hud{position:absolute;z-index:5;top:23%;left:4%;max-width:min(360px,55%);padding:15px 18px;border:1px solid #aaa;background:#050505ed;box-shadow:0 0 25px #fff2;display:grid;gap:5px;text-transform:uppercase;letter-spacing:.1em}.op-hud b{font-size:.68rem;color:#c9c9c9}.op-hud span{font-size:1.05rem;font-weight:800}.op-hud small{font-size:.68rem;color:#bbb}.op-hud.pulse{animation:livePulse .65s ease-out}.scanline{position:absolute;z-index:2;left:0;right:0;top:48%;height:2px;background:#fff;box-shadow:0 0 24px 7px #fff7;opacity:.55;pointer-events:none;animation:scanSweep 4s linear infinite}.visual .scanline{opacity:.22}@keyframes livePulse{0%{transform:translateX(-8px) scale(.96);box-shadow:0 0 0 #fff0}50%{transform:translateX(3px) scale(1.02);box-shadow:0 0 42px #fff5}100%{transform:none;box-shadow:0 0 25px #fff2}}@keyframes scanSweep{0%{transform:translateY(-32vh);opacity:0}10%,90%{opacity:.55}100%{transform:translateY(32vh);opacity:0}}@media(max-width:800px){.shop-detail>summary span{font-size:1.3rem}.op-hud{top:14%;max-width:72%;left:3%;padding:10px 12px}.detail-grid{grid-template-columns:1fr}}
+.trim-hud{top:auto;bottom:17%;left:4%;max-width:min(440px,64%)}@media(max-width:800px){.trim-hud{bottom:12%;max-width:80%}}.stage article,.build-card{background:#070707e3!important;backdrop-filter:blur(7px) brightness(.65)!important;box-shadow:0 24px 74px #0009}.stage article.active{border-color:#eee;box-shadow:0 0 0 1px #fff3,0 24px 74px #000b}.visual .caption{backdrop-filter:blur(5px)}@media(max-width:800px){.stage{justify-content:flex-start}.stage article,.build-card{width:min(78vw,450px);margin-left:3vw}}@media(max-width:520px){.stage article,.build-card{width:min(88vw,400px);margin-left:2vw}}<style>
+html,body{overflow-x:clip}
+@media(max-width:680px){html{font-size:16px}body{font-size:clamp(15px,4vw,17px);line-height:1.55}.wrap{padding-inline:clamp(14px,4vw,22px)}nav{padding-inline:14px;gap:7px}.brand{font-size:.79rem;letter-spacing:.04em}.motion{font-size:.68rem;padding:7px}.hero{min-height:86svh}.hero h1{font-size:clamp(3.1rem,16vw,5.6rem)}.section h2{font-size:clamp(2.1rem,10vw,3.2rem)}.visual,.other-visual{height:40svh;min-height:250px;max-height:370px;top:58px;border-radius:12px}.stage{min-height:72svh;padding:24px 0;align-items:flex-end}.stage article,.build-card{width:100%;margin:0!important;padding:18px;border-radius:13px}.stage h3{font-size:clamp(1.55rem,7vw,2.2rem)}.stage p,.stage li,.stage-report-body{font-size:.94rem}.stage-nav button{min-width:38px;min-height:40px}.op-hud{top:18%;left:3%;max-width:67%;padding:10px 12px}.op-hud span{font-size:.84rem}.trim-hud{bottom:9%;left:3%;max-width:75%}.caption{font-size:.72rem}.detail-grid,.grid,.two,.pillars{grid-template-columns:1fr}.shops{grid-template-columns:1fr}.source-transcript pre{font-size:.78rem}.tool-rack{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-rack-card{min-height:150px;padding:13px}.tool-rack-card h3{font-size:1rem}.tool-icon{font-size:1.6rem}.fine{font-size:.78rem}}
+@media(max-width:380px){.tool-rack{grid-template-columns:1fr}.brand{max-width:112px;line-height:1.1}.motion{max-width:95px}.op-hud{max-width:72%}.visual,.other-visual{height:36svh;min-height:230px}}
+.tool-rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:22px 0}.tool-rack-card{position:relative;border:1px solid #666;background:linear-gradient(145deg,#191919,#080808);padding:17px;min-height:168px;overflow:hidden}.tool-rack-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#eee}.tool-rack-card h3{margin:10px 0 6px}.tool-rack-card p{margin:0;color:#ccc;font-size:.9rem}.tool-icon{font-size:2rem;line-height:1}
+</style></head><body><a class="skip" href="#main">Skip to content</a><div class="progress"><span id="progress"></span></div><header class="top"><nav aria-label="Main navigation"><a class="brand" href="#home">SAHAJ’S REPORT</a><button class="hamb" id="hamb" aria-expanded="false" aria-controls="links" aria-label="Open navigation">☰</button><div class="links" id="links"><a href="#about">About AL</a><a href="#department">My Department</a><a href="#learnings">My Learnings</a><a href="#other">Other Departments</a></div><button id="motion" class="motion" aria-pressed="false">Motion: on</button></nav></header><main id="main">
+<section id="home" class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Winter internship · Ashok Leyland Lucknow</div><h1>Sahaj’s<br>Report</h1><p>An illustrated journey through bus manufacturing, the Trim Line, quality checks and shop-floor improvement.</p><p class="fine">Sahaj Pharkya · Birla Institute of Technology, Ranchi · 7 Dec 2026–6 Jan 2027</p><a class="cta" href="#about">Enter the plant ↓</a></div><div class="art" aria-hidden="true"><svg viewBox="0 0 640 280"><path d="M50 180h40l24-74h380q40 0 65 40l42 34h25v42H50z"/><path class="thin" d="M114 106l28-45h300l52 45M172 106v74m250-74v74M92 180h536"/><rect class="thin" x="190" y="72" width="75" height="33"/><rect class="thin" x="275" y="72" width="75" height="33"/><rect class="thin" x="360" y="72" width="75" height="33"/><circle cx="174" cy="220" r="29"/><circle cx="500" cy="220" r="29"/></svg></div><span class="stamp">SCROLL TO EXPLORE ↘</span></div></section>
+<section class="section" id="about"><div class="wrap"><div class="head"><div><div class="eyebrow">01 · plant and context</div><h2>About AL</h2></div><p class="intro">Company and site overview, followed by the Before & After board. All BECC content lives under this section.</p></div><div class="banner"><div><div class="eyebrow">Lucknow · clean mobility</div><strong>A new chapter in bus manufacturing</strong><p>Ashok Leyland’s official release says its Lucknow greenfield factory was inaugurated in January 2026 and focuses on clean mobility.</p><a class="fine" href="https://www.ashokleyland.com/in/pressrelease/ashok-leyland-inaugurates-greenfield-factory-in-lucknow-focused-on-clean-mobility" target="_blank" rel="noreferrer">Company release ↗</a></div><div class="stats"><div class="stat"><b>70</b><span>acres on company overview</span></div><div class="stat"><b>EV</b><span>clean mobility focus</span></div><div class="stat"><b>ALPS</b><span>production system</span></div></div></div><div class="note">Learning exhibit only; follow approved plant SOPs. Report-derived figures, process details, photos and public sharing need mentor approval.</div><h3 style="margin-top:40px">Observed technologies</h3><div class="grid"><article class="card"><h3>MPAS</h3><p>Report describes process assurance checks for correct tools and fixtures.</p></article><article class="card"><h3>AMR logistics</h3><p>Autonomous mobile robots support in-plant material movement, as recorded in the report.</p></article><article class="card"><h3>Digital chassis line</h3><p>IoT-enabled monitoring and process assurance are listed in the internship report.</p></article><article class="card"><h3>Precision cutting</h3><p>CNC plywood and fiber laser cutting are listed among observed capabilities.</p></article><article class="card"><h3>Panel and paint</h3><p>Electric heat stretching and conveyorized robotic double-decker painting appear on a plant display board.</p></article><article class="card"><h3>Inspection aids</h3><p>AR and CNC cubing fixture are described in the report; confirm public wording.</p></article></div><details open style="margin-top:22px"><summary>BECC · Before & After Improvements <span class="chip">Improvement case file</span></summary><div class="body"><p>BECC means Business Excellence Communication Centre. This expandable case file collects before/after projects, their process context and proposed Kaizen lenses. Project classifications are editorial mapping for this report, not official plant categories.</p><div class="project-grid" id="projects"></div></div></details></div></section>
+<section class="section" id="department"><div class="wrap"><div class="head"><div><div class="eyebrow">02 · my department</div><h2>Trim Line, stage by stage</h2></div><p class="intro">Foreground stage cards advance as you scroll. The background bus rotates to the work area and gains each operation.</p></div><div class="note">Eight physical assembly stages plus a Stage 9 final electrical/lamp/wiper checkpoint, according to the supplied report. Animation is illustrative, not an operating instruction.</div><div class="scene"><div class="visual" id="trimVisual"><span class="vtitle">Trim Line · bus build</span><span class="counter" id="trimCount">Stage 1 / 9</span><a class="skip-scene" href="#final-check">Skip to final check ↓</a><div class="bus" id="trimBus"><svg viewBox="0 0 700 280" aria-label="Illustrated bus evolving through Trim Line stages"><path class="shell" d="M55 85q0-25 30-25h410q40 0 62 35l72 76v36H50V110q0-25 5-25"/><path class="window" d="M92 73h90v70H88V91q0-18 4-18m103 0h93v70h-93m106-70h93v70h-93m107-70h85q18 0 32 18l42 52H408z"/><g class="part" data-part="1"><rect x="120" y="157" width="330" height="20" fill="#edcf7a"/><path d="M115 150h385" stroke="#f7cb55" stroke-width="4" stroke-dasharray="9 7"/></g><g class="part" data-part="2"><path d="M87 69h430" stroke="#80d8e5" stroke-width="5"/></g><g class="part" data-part="3"><path d="M95 148v-53h440v53" fill="#a7c9cb" opacity=".8"/></g><g class="part" data-part="4"><rect x="560" y="155" width="35" height="43" fill="#f7cb55"/></g><g class="part" data-part="5"><path d="M127 122h400" stroke="#edf3ec" stroke-width="14"/></g><g class="part" data-part="6"><path d="M70 69h500M62 190h30" stroke="#f5f5ef" stroke-width="4"/></g><g class="part" data-part="7"><rect x="190" y="130" width="35" height="18" fill="#ef9d6d"/><rect x="240" y="130" width="35" height="18" fill="#ef9d6d"/></g><g class="part" data-part="8"><path d="M70 65l30 8m510 83 25-8" stroke="#f7cb55" stroke-width="5"/></g><g class="part" data-part="9"><path d="M53 185h14m594 0h14" stroke="#79dfa6" stroke-width="8"/></g><circle class="wheel" cx="166" cy="210" r="37"/><circle class="hub" cx="166" cy="210" r="10"/><circle class="wheel" cx="548" cy="210" r="37"/><circle class="hub" cx="548" cy="210" r="10"/></svg></div><div class="worker" id="worker" aria-hidden="true"><svg viewBox="0 0 100 115"><circle cx="50" cy="20" r="12" fill="#f2c79e"/><path d="M36 17q14-20 28 0" fill="#f7cb55"/><path d="M39 35h22l10 34H29z" fill="#80d8e5" stroke="#071522" stroke-width="3"/><path d="M38 66 27 95m34-29 13 29M31 44 12 61m52-17 22 12" fill="none" stroke="#f2c79e" stroke-width="8" stroke-linecap="round"/><path d="M13 64h23" stroke="#f7cb55" stroke-width="5"/><path d="M25 101h-9m61 0h9" stroke="#e9edf0" stroke-width="6"/></svg></div><div class="application" id="application">SP5 Fevicol · APPLY → FLASH-UP → PRESS VINYL</div><div class="op-hud trim-hud"><b>LIVE TRIM ACTION</b><span id="trimAction"></span></div><div class="scanline" aria-hidden="true"></div><div class="floor"></div><div class="caption" id="trimLabel" aria-live="polite">Stage 1 · Initial fitments, wire routing and vinyl</div></div><div id="stageCards"></div></div><details class="tool-guide"><summary>Tools, equipment and consumables · purposes and control points</summary><div class="detail-grid"><article class="detail-card"><h4>Cordless rivet gun</h4><p>Joins brackets/panels where specified; correct rivet/nosepiece; flush seating. Exact model not confirmed.</p></article><article class="detail-card"><h4>Sika Cleaner 011</h4><p>Surface cleaning before primer/sealant at specified glass/structure edges.</p></article><article class="detail-card"><h4>Sika Primer 207</h4><p>Primer at specified bonding edges; report board shows 10-minute flash-off.</p></article><article class="detail-card"><h4>Sikaflex 263 Black</h4><p>Glazing sealant; report records continuous uniform 7 mm bead and no air bubbles.</p></article><article class="detail-card"><h4>Sika 258 EP Black</h4><p>Named on Stage 3 ABS roof-panel board; uniform 7 mm bead, no air bubbles.</p></article><article class="detail-card"><h4>Torque wrench</h4><p>Calibrated tool, correct socket/range and current approved torque instruction.</p></article><article class="detail-card"><h4>Sealant applicator gun</h4><p>Dispenses compatible cartridge/sausage pack; continuous specified bead.</p></article><article class="detail-card"><h4>Lint-free cloth/applicator</h4><p>Surface cleaning/application while avoiding re-contamination.</p></article><article class="detail-card"><h4>Measuring tape/scale</h4><p>Reported seat-leg and gangway clearance checks.</p></article><article class="detail-card"><h4>Stopwatch</h4><p>Tracks reported flash-off/process time.</p></article><article class="detail-card"><h4>Visual inspection aids</h4><p>Check scratches, cracks, fitment, alignment and finish under suitable lighting.</p></article></div><p class="fine">Chemical products require trained personnel, current SDS, PPE, ventilation and approved plant SOP. All listed values are report/board observations, not live work instructions.</p></details></div></div></section>
+<section class="section" id="learnings"><div class="wrap"><div class="head"><div><div class="eyebrow">03 · My Learnings</div><h2>Operational excellence</h2></div><p class="intro">What the boards and shop-floor routines taught me about quality, safety, delivery and improvement.</p></div><div class="pillars"><div class="pillar"><b>Safety</b><span>Safe workplace</span></div><div class="pillar"><b>Quality</b><span>Build quality</span></div><div class="pillar"><b>Cost</b><span>Cost innovation</span></div><div class="pillar"><b>Delivery</b><span>Agile delivery</span></div><div class="pillar"><b>People</b><span>Empowered teams</span></div></div><div class="two" style="margin-top:18px"><article class="card"><h3>Kaizen and participation</h3><p>Quality, Cost, Delivery, Morale and 5S appeared as improvement themes. Small repeatable changes can prevent defects, reduce waste and make work safer.</p></article><article class="card"><h3>Visual management</h3><p>Boards connect targets, process checks and ownership. Displayed figures need approval and should not be treated as independently verified current data.</p></article><article class="card"><h3>Quality at the station</h3><p>Harness routing, bonding preparation, torque and function checks matter because later work can hide defects or create interference.</p></article><article class="card"><h3>Reflection</h3><p>This internship helped me understand how coordinated station work turns a body and chassis into a finished bus, and how improvement depends on clear standards and operator input.</p></article><div class="card" style="margin-top:16px"><div class="eyebrow">Kaizen case learning · Improvement loop</div><h3>Observe → understand → improve → check → standardize → repeat</h3><p>Start at the work area. Define the problem and baseline, look for a cause, propose a small safe countermeasure, test it with the team, compare the result to the baseline, update the standard if effective, and continue checking for recurrence or the next opportunity. Keep before/after evidence; never claim savings or defect reduction that was not measured.</p></div>
+</div>
+<div class="head" style="margin-top:42px"><div><div class="eyebrow">Manufacturing effectiveness</div><h2 style="font-size:2.5rem">OEE · OOE · TEEP</h2></div><p class="intro">Related measures answer different questions because their time bases differ. This teaching widget is illustrative and contains no plant data.</p></div>
+<div class="grid"><article class="card"><h3>OEE · Overall Equipment Effectiveness</h3><p>How effectively equipment uses planned production time. OEE combines availability, performance and quality: <b>OEE = A × P × Q</b>. Use it to expose stop-time, speed and quality losses within planned production.</p></article><article class="card"><h3>OOE · Overall Operations Effectiveness</h3><p>Broadens the time basis to operating time, commonly making planned operating losses such as setup/changeover visible. Compare the team’s agreed definition: OOE conventions can vary. State the denominator before comparing scores.</p></article><article class="card"><h3>TEEP · Total Effective Equipment Performance</h3><p>Looks across all calendar time. A common relationship is <b>TEEP = OEE × Utilization</b>, where utilization is planned production time divided by all time. It exposes schedule losses alongside equipment losses.</p></article></div>
+<div class="two" style="margin-top:14px"><article class="card"><h3>Explore the factors (illustrative)</h3><p class="fine">Change sliders to see how loss factors affect a hypothetical asset. These values are not Ashok Leyland plant results.</p><label>Availability <input type="range" min="50" max="100" value="88" data-factor="a"> <output data-value="a">88%</output></label><br><label>Performance <input type="range" min="50" max="100" value="92" data-factor="p"> <output data-value="p">92%</output></label><br><label>Quality <input type="range" min="50" max="100" value="97" data-factor="q"> <output data-value="q">97%</output></label><br><label>Operating-time availability <input type="range" min="50" max="100" value="82" data-factor="oa"> <output data-value="oa">82%</output></label><br><label>Utilization <input type="range" min="20" max="100" value="65" data-factor="u"> <output data-value="u">65%</output></label></article><article class="card"><h3>Illustrative readout</h3><div class="stats"><div class="stat"><b id="oeeOut">78.5%</b><span>OEE = A × P × Q</span></div><div class="stat"><b id="ooeOut">73.1%</b><span>OOE uses operating-time availability</span></div><div class="stat"><b id="teepOut">51.0%</b><span>TEEP = OEE × utilization</span></div></div><p class="fine" style="margin-top:16px">OOE here uses a separate operating-time availability slider. Teams may define the operating-time boundary differently, so agree and label it before comparing scores.</p></article></div>
+<div class="head" style="margin-top:42px"><div><div class="eyebrow">Workplace discipline</div><h2 style="font-size:2.5rem">5S, made visible</h2></div></div><div class="grid"><article class="card"><h3>1 · Seiri — Sort</h3><p>Remove what is unnecessary; identify what belongs at the station.</p></article><article class="card"><h3>2 · Seiton — Set in order</h3><p>Give necessary items clear locations and visual identification so they can be found and returned.</p></article><article class="card"><h3>3 · Seiso — Shine</h3><p>Clean the area and use cleaning to reveal leaks, wear and abnormal conditions.</p></article><article class="card"><h3>4 · Seiketsu — Standardize</h3><p>Make the first three S practices repeatable through labels, layouts, checks and agreed standards.</p></article><article class="card"><h3>5 · Shitsuke — Sustain</h3><p>Build routines, ownership and review so the workplace standard continues over time.</p></article><article class="card"><h3>Other Kaizen lenses</h3><p>Q-Kaizen focuses on quality; C-Kaizen on cost/waste; D-Kaizen on delivery/flow; M-Kaizen on morale/participation. Project categories on BECC are proposed and need mentor validation.</p></article></div>
+<div class="card" style="margin-top:18px"><div class="eyebrow">Engineering learning loop</div><h3>Observe → define → analyze → improve → verify → standardize → repeat</h3><p>Go to the work area; define the gap and baseline; look for causes with the team; test a safe countermeasure; compare evidence; update the standard and train if it works; check that the gain holds. Then begin the next improvement loop. BECC cards show this as problem → countermeasure → source-backed outcome. Where a measured result was not provided, no result is invented.</p></div>
+<div class="head" style="margin-top:40px"><div><div class="eyebrow">Plant performance framework</div><h2 style="font-size:2.5rem">What the boards measure</h2></div></div><div class="grid"><article class="card"><h3>Safe Workplace</h3><p>Report-listed measures: Frequency Severity Index and EHS certification.</p></article><article class="card"><h3>Quality Culture</h3><p>DPV for chassis and fully built bus; ALVES score; pre-sale warranty claims; IATF certification.</p></article><article class="card"><h3>Cost Innovation</h3><p>Conversion cost per chassis and fully built bus; savings from improvement projects.</p></article><article class="card"><h3>Agile Delivery</h3><p>Chassis volume adherence; fully built bus service level; new-model introduction; capacity enhancement and utilization.</p></article><article class="card"><h3>Empowered Teams</h3><p>ALPS audit adherence, Employee Satisfaction Index and Total Employee Involvement.</p></article><article class="card"><h3>Plant values observed</h3><p>Innovation, agility, trust, customer centricity and partnership were presented on the supplied values board.</p></article></div><p class="fine">KPI names are from the supplied report/boards. Internal results and targets are omitted pending approval. OEE/TEEP references: <a href="https://www.oee.com/faq/" target="_blank" rel="noreferrer">OEE FAQ</a>, <a href="https://www.oee.com/teep/" target="_blank" rel="noreferrer">TEEP definitions</a>, and <a href="https://oee.academy/oee-standard/effectiveness-definition/oee-effectiveness-issues/" target="_blank" rel="noreferrer">OOE terminology note</a>.</p></div></section>
+<section class="section" id="other"><div class="wrap"><div class="head"><div><div class="eyebrow">04 · Other Departments</div><h2>From structure to road</h2></div><p class="intro">A separate progressive build forms the frame and body in Shop 1, assembles the chassis in Shop 2, then paints and trims it before Shop 3 testing. After the bus is complete, the three shop menus appear.</p></div><div class="note">Story sequence follows the supplied shop inventory: Shop 1 structure → Shop 2 chassis assembly, paint and trim → Shop 3 VTS. Scene geometry is illustrative.</div><div class="scene"><div class="other-visual"><span class="vtitle">Other departments · progressive build</span><span class="counter" id="buildCount">Shop 1 · 1 / 9</span><a class="skip-scene" href="#build-complete">Skip to completed bus ↓</a><div class="build-bus" id="buildBus"><svg viewBox="0 0 700 280" aria-hidden="true"><g class="bp" data-bp="1"><path d="M55 175h580v20H55zm58-25v48m90-48v48m260-48v48m90-48v48" fill="none" stroke="#9bb9bd" stroke-width="10"/><circle cx="167" cy="215" r="34" fill="#071522" stroke="#bdcbd0" stroke-width="4"/><circle cx="548" cy="215" r="34" fill="#071522" stroke="#bdcbd0" stroke-width="4"/></g><g class="bp" data-bp="2"><path d="M75 112h550v70H75zm40 0v70m432-70v70M200 112v70m300-70v70" fill="none" stroke="#f7cb55" stroke-width="8"/></g><g class="bp" data-bp="3"><path d="M80 95h540v89H80z" fill="#a6c2c2"/><path d="M160 95v88m360-88v88" stroke="#12374b" stroke-width="9"/></g><g class="bp" data-bp="4"><path d="M65 85q22-22 50-22h430q40 0 70 40v84H65z" fill="#e0e9e2" stroke="#071522" stroke-width="5"/></g><g class="bp" data-bp="5"><path d="M100 80h90v65h-90zm105 0h95v65h-95zm110 0h95v65h-95zm108 0h72q15 0 29 20l32 45H423z" fill="#15384c" stroke="#071522" stroke-width="4"/></g><g class="bp" data-bp="6"><path d="M75 65h540M65 180h555" stroke="#80d8e5" stroke-width="7"/></g><g class="bp" data-bp="7"><path d="M75 180h550" stroke="#f7cb55" stroke-width="8"/><path d="M130 68h420v108H130z" fill="#317887" opacity=".2" stroke="#80d8e5" stroke-width="4"/></g><g class="bp" data-bp="8"><path d="M120 150h410" stroke="#f7cb55" stroke-width="7"/><circle cx="167" cy="215" r="34" fill="#071522" stroke="#bdcbd0" stroke-width="4"/><circle cx="548" cy="215" r="34" fill="#071522" stroke="#bdcbd0" stroke-width="4"/></g></svg></div><div class="floor"></div><div class="op-hud" id="opHud"><b>LIVE PROCESS</b><span id="opName">Part preparation</span><small id="opAction">Measure · cut · verify</small></div><div class="caption" id="buildLabel">Shop 1 · machine shop components</div></div><div id="buildCards"></div></div><div class="head" style="margin-top:70px"><div><div class="eyebrow">Bus complete · explore</div><h2 style="font-size:2.5rem">Three shops</h2></div><p class="fine">Each dropdown expands into departments, stages and machines.</p></div><div class="shops" id="shops"><details class="shop-detail" open><summary><span>Shop 1</span><small>4 expandable areas</small></summary><div class="shop-content"><details class="dept-detail"><summary>Machine Shop</summary><div class="dept-body"><p>Report-listed equipment and general functions:</p><div class="detail-grid"><article class="detail-card"><h4>CNC plywood cutting machine</h4><p>Cuts plywood/composite boards to programmed profiles and dimensions.</p></article><article class="detail-card"><h4>CNC fiber laser cutting machine</h4><p>Cuts metal sheet profiles to the programmed geometry.</p></article><article class="detail-card"><h4>Vertical drilling machine</h4><p>Makes specified holes in prepared components.</p></article><article class="detail-card"><h4>Shearing machine</h4><p>Cuts sheet stock in straight lengths.</p></article><article class="detail-card"><h4>CNC cubing fixture</h4><p>Checks and supports body geometry across reported 7–15 m variants; report lists PLC interlocks and setup under 20 minutes.</p></article><article class="detail-card"><h4>Roll forming machine</h4><p>Forms continuous profiles from sheet or strip.</p></article><article class="detail-card"><h4>CNC press brake machine</h4><p>Bends sheet components to programmed angles.</p></article><article class="detail-card"><h4>Roof and shoulder panel forming machine</h4><p>Forms roof and shoulder panel profiles.</p></article><article class="detail-card"><h4>3 roller bending machine</h4><p>Bends suitable sections using three rollers.</p></article><article class="detail-card"><h4>Tube cutting machine</h4><p>Cuts tube stock to required lengths.</p></article><article class="detail-card"><h4>Single axis tube bending machine</h4><p>Forms tube bends about a controlled axis.</p></article></div><p class="fine">Equipment functions are plain-language explanations; the report does not provide each machine’s model, capability limits or operating SOP.</p></div></details><details class="dept-detail"><summary>Frame Assembly · five stages</summary><div class="dept-body"><ol><li><b>Flitch matching</b> — match frame members for the assembly.</li><li><b>Cross-member assembly, valve and bracket fitment</b>.</li><li><b>All cross-member, radiator and engine-mounting bracket fitment; L-clamp fitment</b>.</li><li><b>Remaining fitments and VIN marking</b>.</li><li><b>Air tank fitment and torquing</b>.</li></ol><p>These are the stage names in the supplied internship report. Drawings and station SOPs control exact sequence and torque.</p></div></details><details class="dept-detail"><summary>Structure Line · five reported beats</summary><div class="dept-body"><ol><li>Shell add-on.</li><li>Shell add-on and wheel-hump fitment.</li><li>Shell add-on.</li><li>Shell add-on and passenger footstep fitment.</li><li>Body alignment and grinding.</li></ol><p>The source repeats “Shell Add on” without additional station names. Repetition is retained rather than inventing missing operations.</p></div></details><details class="dept-detail"><summary>Panel Line · seven reported beats</summary><div class="dept-body"><ol><li>Stretch panel and mudguard panel assembly.</li><li>Body wiring, wiper fitment and skirt panel fitment.</li><li>Roof centre panel assembly and flap-door fitment.</li><li>Front and rear FRP fitment.</li><li>Bumper, plywood and outer-panel fitment.</li><li>Aluminium beading fitment; FOP headlamp and tail-lamp bezel.</li><li>Driver and emergency door fitment.</li></ol><p>Report also describes electric heat stretching to reduce wrinkles and help panels remain taut.</p></div></details></div></details><details class="shop-detail" ><summary><span>Shop 2</span><small>3 expandable areas</small></summary><div class="shop-content"><details class="dept-detail"><summary>Chassis Assembly Line · eight reported beats</summary><div class="dept-body"><ol><li>Axle assembly.</li><li>EATS / traction-motor assembly.</li><li>Steering box, drag link and battery fitment.</li><li>Engine, CSO cable and radiator fitment.</li><li>FES / chiller assembly; cowl fitment and UJ connection with steering box.</li><li>Propeller shaft, greasing, clutch / hydraulic / coolant filling.</li><li>ECOS test; front, rear and spare-wheel fitment.</li><li>Vehicle flashing and troubleshooting.</li></ol><p><b>Assembly story:</b> the chassis begins as rails and cross-members; axles and powertrain modules are positioned, then steering, engine/cooling, EATS, shaft, fluids, wheels and electronic commissioning are shown in sequence. Fuel tank placement varies by vehicle configuration and is included in the report’s bus visualization brief; verify exact variant fitment.</p><p class="fine">Source wording “CSO”, “FES” and “ECOS” is retained; confirm expansions with the plant. This scene is illustrative, not an assembly instruction.</p></div></details><details class="dept-detail"><summary>Paint Line · six reported beats</summary><div class="dept-body"><ol><li>Preparation 01.</li><li>Preparation 02.</li><li>Robotic painting booth.</li><li>Baking Oven 01 — source board note: EV 55°C for 55 minutes; diesel 80°C for 30 minutes.</li><li>Cooling Booth 01 — source board note: minimum 15 minutes cooling.</li><li>Top Coat Booth — manual top-coat paint application.</li></ol><p>The report separately notes a conveyorized robotic paint line for double-decker buses. Treat listed temperatures and dwell times as board-recorded observations; current paint specification and approved process take precedence.</p></div></details><details class="dept-detail"><summary>Trim Line · nine stage cards</summary><div class="dept-body"><p>The 9 cards follow the report’s sequence. Eight are physical assembly stages; Stage 9 is the final electrical/lamp/wiper CTQ checkpoint.</p><ol><li>Initial exterior fitments, vinyl flooring and wire routing</li><li>Window glass fitment, NVH insulation and floor/service components</li><li>Interior roof/side panels, domes, profiles and mirror assemblies</li><li>Doors, driver-area accessories and emergency equipment</li><li>Hatrack, dashboard, nacelle cover and partitions</li><li>Roof hatch, SOS switch, interior lamps and windshields</li><li>Seats, seat belts, wheelchair lifter, reflectors and stickers</li><li>Wiper kit, headlamp alignment, front bezel and under-pit work</li><li>Final electrical, lamp and wiper CTQ inspection</li></ol><a class="text-link" href="#department">Open My Department’s detailed stage report ↓</a></div></details></div></details><details class="shop-detail" ><summary><span>Shop 3</span><small>1 expandable areas</small></summary><div class="shop-content"><details class="dept-detail"><summary>VTS Shop · four reported stages</summary><div class="dept-body"><ol><li><b>Stage 01 — Air Leak and Wheel Alignment.</b> Check air-system leakage and set/check wheel alignment.</li><li><b>Stage 02 — Lock to Lock and Smoke Test.</b> Verify steering travel and carry out the listed smoke test.</li><li><b>Stage 03 — MBT and ABS Calibration.</b> Perform the listed brake-test and ABS calibration processes.</li><li><b>Stage 04 — Chassis PDI / Quality Gate.</b> Complete the chassis pre-delivery inspection and quality gate.</li></ol><p>These are the names supplied in the report; acceptance limits and test instructions were not included and must come from approved VTS documentation.</p></div></details></div></details></div><details class="source-transcript"><summary>Open the complete supplied Trim Line report transcript</summary><pre>Winter Internship Report
+Sahaj Pharkya
+Birla Institute of Technology, Ranchi
+AL’sASSEMBLY &amp; QUALITY CONTROL
+A stage-wise industrial training report
+.
+Report detail
+Information
+Company
+Ashok Leyland
+Department / area
+Bus Manufacturing – Trim Line
+Prepared by
+Sahaj Pharkya
+Training period
+7th Dec, 2026- 6th Jan, 2027
+1. Introduction to the Trim Line
+The Trim Line is the bus-body assembly area where interior and exterior trim components, glazing, electrical accessories, passenger facilities and driver-area equipment are fitted. Operations are divided into sequential stations so that each team completes a defined set of work before the vehicle moves forward.
+Product range of 5 m to 15 m, including EV buses, ICV/MDV buses and double-decker buses. It has a capacity of four buses per shift and 2,500 buses per annum, eight assembly stages and a headcount of 90. These are the figures shown on the board and may vary with the production plan.
+Purpose of this reportTo explain the stage-wise flow, identify tools and consumables, and document the critical-to-quality (CTQ) checks visible in the supplied station photographs.
+2. Stage sequence – quick overview
+Stage
+Main activities
+Stage 1
+Initial exterior fitments, vinyl flooring and wire routing
+Stage 2
+Window glass fitment, NVH insulation and floor/service components
+Stage 3
+Interior roof/side panels, domes, profiles and mirror assemblies
+Stage 4
+Doors, driver-area accessories and emergency equipment
+Stage 5
+Hatrack, dashboard, nacelle cover and partitions
+Stage 6
+Roof hatch, SOS switch, interior lamps and windshields
+Stage 7
+Seats, seat belts, wheelchair lifter, reflectors and stickers
+Stage 8
+Wiper kit, headlamp alignment, front bezel and under-pit work
+Stage 9
+Final electrical, lamp and wiper CTQ inspection
+3. Tools, equipment and consumables
+Illustrative: cordless rivet gun, cleaner/primer containers, sealant pack, torque wrench and sealant applicator.
+Tool / consumable
+Purpose on the trim line
+Use / control point
+Bosch-type cordless rivet gun
+Joining brackets or panels with blind rivets where specified by the work instruction.
+Use the correct rivet diameter and nosepiece; check flush seating. Exact Bosch model not confirmed in plant photos.
+Sika Cleaner 011
+Surface cleaning before primer/sealant application, as named on the photographed CTQ boards.
+Used at glass/structure edges. Follow the approved plant procedure.
+Sika Primer 207
+Primer application to specified glass/structure bonding areas.
+The station boards show a 10-minute flash-off time. Protect the primed surface from contamination.
+Sikaflex 263 Black
+Polyurethane adhesive/sealant for glazing bead application, as specified on Stage 2/6 boards.
+Uniform 7 mm bead; no air bubbles. Follow approved bead and curing instructions.
+Sika 258 EP Black
+Sealant named on the Stage 3 interior roof ABS panel board.
+Board specifies uniform 7 mm bead and no air bubbles; confirm exact material label.
+Torque wrench
+Tightening safety- and function-related fasteners to specified torque.
+Use calibrated tool, correct socket/range and the current SOP.
+Sealant applicator gun
+Dispensing sealant from compatible cartridge or sausage pack.
+Continuous bead, correct nozzle and bead size; avoid gaps and trapped air.
+Lint-free cloth / applicator
+Cleaning and applying surface-preparation products.
+Use clean cloths; avoid recontamination.
+Measuring tape / scale
+Checking seat-leg clearance and gangway free space.
+Board lists 280 mm seat-leg space and minimum 350 mm gangway.
+Stopwatch
+Monitoring flash-off / process time.
+Used for time-based checks listed on station boards.
+Visual inspection aids
+Checking scratches, cracks, fitment, alignment and finish.
+Adequate lighting and the relevant check sheet.
+Chemical safetyCleaner, primer and polyurethane sealant must be handled only by trained personnel. Follow the current Safety Data Sheet, plant PPE rules, ventilation requirements, storage instructions and approved application sequence. This report does not replace the station SOP or product data sheet.
+4.1  STAGE 1 – INITIAL FITMENTS, VINYL &amp; WIRE ROUTING
+Stage 1 prepares the body for later interior and exterior installations. The stage-wise activity sheet lists vinyl pasting, roof/side marker lamps, driver seat, rear lighting, mud flaps, headlamps, reflectors and harness routing.
+Main activities
+Route roof wiring harnesses for the specified LH/RH systems as per ESK routing; ensure harness pass-through holes have protective rubber grommets.
+Paste floor vinyl using the specified adhesive and allow the stated flash-up time before the next operation.
+Fit side markers, side repeaters, front/rear top marker lamps and tall-lamp assemblies; positively lock electrical connectors.
+Fit the destination board and brackets, then tighten bracket fasteners to the specified torque.
+Complete associated fitments such as rain channel, roof marker, licence-plate lamp, driver seat, rear light and bezel, mud flap, headlamp, reverse beeper/OVRM brackets and reflectors as applicable to the model.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Roof wire fitment
+Routing as per ESK; all harness holes to have rubber grommets.
+Visual
+Floor vinyl adhesive
+Fevicol SP-05 named on board.
+Visual
+Floor vinyl flash-up time
+10–15 minutes.
+Stopwatch
+Floor vinyl appearance
+No cracks, damage or bubbles.
+Visual
+Side markers / repeaters
+Positive electrical connection; no cracks, scratches or damage.
+Visual
+Front/rear top marker lamps
+Positive electrical connection; no cracks, scratches or damage.
+Visual
+Tall lamp assembly
+Positive electrical connection; no cracks, scratches or damage.
+Visual
+Destination board
+Four units: front, front inner, LH side and rear side; bracket torque 25–30 Nm.
+Visual / torque wrench
+Process understanding / clarificationStage 1 establishes the foundation for downstream trim work. Incorrect harness routing or missing grommets can cause chafing, electrical faults or water ingress; poor vinyl adhesion can create bubbles and lifting.
+4.2  STAGE 2 – WINDOW GLASS FITMENT &amp; NVH INSULATION
+Stage 2 covers window installation and selected floor, mirror and NVH-related fitments. The activity sheet lists NVH, window fitment, floor service cover, ORVM, BVM, mirror floor profile and peep window.
+Main activities
+Prepare the glass edge and corresponding body/structure bonding surface for glazing.
+Clean the specified bonding areas using Sika Cleaner 011, as named on the CTQ board; observe the stated flash-off period.
+Apply Sika Primer 207 to the specified edges and observe the stated flash-off time.
+Apply Sikaflex 263 Black as a continuous, uniform 7 mm bead; the board specifically prohibits air bubbles.
+Position the glass according to the work instruction, maintaining alignment and avoiding disturbance of the bead.
+Fit roof and side insulation. The board specifies 40 mm FR-grade NVH material in all box sections, with no loose, missing or damaged pieces and flush with structure tubes.
+Complete floor service cover, ORVM/BVM, mirror floor profile and peep-window operations assigned to the station.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Window glass appearance
+No cracks, damage or scratches.
+Visual
+Cleaner / flash-off
+Sika Cleaner 011 at glass and structure edges before primer; 10 minutes.
+Visual / stopwatch
+Primer / flash-off
+Sika Primer 207 at edges before sealant; 10 minutes.
+Visual / stopwatch
+Sealant application
+Sikaflex 263 Black; uniform 7 mm bead; no air bubbles.
+Visual
+Roof/side insulation material
+40 mm FR grade.
+Visual
+NVH insertion
+All box sections filled; no loose, missing or damaged insulation; flush with structure tubes.
+Visual
+Process understanding / clarificationGlazing quality depends on clean, correctly pre-treated bonding surfaces and a consistent adhesive bead. The 10-minute flash-off periods and 7 mm beads, the approved product instructions and plant SOP remain controlling.
+4.3  STAGE 3 – INTERIOR PANELLING, DOMES &amp; PROFILES
+Stage 3 builds the interior roof and side finish. The activity sheet lists interior roof panelling, interior side panelling, rear/front inner dome, roof profile, side profile and window sealing.
+Main activities
+Fit interior roof and side panels in the specified sequence, ensuring correct orientation and seating against the supporting structure.
+Install rear and front inner domes and roof/side finishing profiles.
+Prepare ABS panel bonding areas using the cleaning and primer steps written on the CTQ board.
+Apply the specified Sika 258 EP Black sealant as a uniform 7 mm bead with no air bubbles before positioning the panel.
+Fit LH and RH ORVM assemblies and confirm rear visibility from the driver seat.
+Tighten mirror assembly fasteners to the value specified on the board and inspect the finished fitment.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Interior roof ABS panel appearance
+No cracks, damage or scratches.
+Visual
+Cleaner / flash-off
+Sika Cleaner 011 at specified edges before primer; 10 minutes.
+Visual / stopwatch
+Primer
+Sika Primer 207 at edges before sealant; 10 minutes.
+Visual
+Sealant
+Sika 258 EP Black; uniform 7 mm bead; no air bubbles.
+Visual
+LH/RH ORVM fitment
+Rear view properly visible from driver seat.
+Visual
+ORVM torque
+25 Nm ± 2 Nm.
+Torque wrench
+Process understanding / clarificationPanel fitment affects appearance, noise and long-term retention. Mirror positioning must provide a usable rear view from the normal driver position.
+4.4  STAGE 4 – DOORS, DRIVER AREA &amp; EMERGENCY ACCESSORIES
+Stage 4 concentrates on door systems, driver-area accessories and emergency equipment, as listed on the stage-wise activity sheet.
+Main activities
+Fit driver door and emergency door, checking seating, movement and locking/closing operation.
+Install IRVM, sun visor, door stopper and driver grab handle.
+Fit first-aid box, driver fan, emergency hammer, passenger door, tool box and fire extinguisher in their designated locations.
+Check that doors move freely without fouling adjacent parts and that emergency accessories are secure and accessible.
+Confirm that fitments do not interfere with wiring, trim panels, passenger movement or the driver's field of view.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Driver door fitment
+Door must not foul; door lock must function.
+Manual
+Sun visor fitment
+No loose fitment or scratches; smooth guiding without sticking.
+Manual / visual
+First-aid box fitment
+Mounting properly tightened.
+Visual
+Passenger door fitment
+Open/close function should be smooth.
+Manual / visual
+Driver fan fitment
+Mounting properly tightened.
+Visual
+Process understanding / clarificationThe stage-wise activity sheet assigns these components to Stage 4. The related photographed CTQ board is labelled Stage 5; the difference is retained here rather than silently renumbered.
+4.5  STAGE 5 – HATRACK, DASHBOARD &amp; PARTITIONS
+Stage 5 adds major interior modules and partitions. The activity sheet lists hatrack, window guard rail, dashboard assembly, nacelle cover, bonnet FDSS, stanchion partition, driver partition and passenger partition.
+Main activities
+Install hatrack and window guard rail, checking alignment with the body structure and adjacent trim.
+Fit dashboard assembly and nacelle cover, ensuring mounting points and interfaces are correctly engaged.
+Install bonnet FDSS and stanchion, driver and passenger partitions as per the applicable model layout.
+Check panel gaps, edge finish, secure mounting and clearance for wiring, controls, doors and passenger movement.
+Verify that installed modules do not create sharp edges, rattles or interference with adjoining assemblies.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Hatrack / window guard rail
+Correct fitment and secure mounting as per drawing/SOP.
+Visual / manual
+Dashboard / nacelle cover
+Alignment, fitment and finish; no damage or interference.
+Visual
+Partitions
+Correct location and secure mounting as per model layout.
+Visual / manual
+Process understanding / clarificationDetailed torque values for Stage 5 dashboard, hatrack and partition fasteners are not visible in the supplied photographs. Take them from the applicable model drawing or station SOP, not by assumption.
+4.6  STAGE 6 – ROOF HATCH, SWITCHES &amp; WINDSHIELDS
+Stage 6 includes roof and safety-related fitments, interior lighting and windshield installation.
+Main activities
+Fit roof hatch and apply butyl tape at the specified joint/interface.
+Install SOS switch and interior lamp; verify secure mounting and electrical connection.
+Prepare front and rear windshield bonding areas using the cleaning and primer sequence stated on the CTQ board.
+Apply Sikaflex 263 Black as a uniform 7 mm bead with no air bubbles, then position the windshield according to the work instruction.
+Fit VIN number plate and verify bus-body/chassis and motor identification details against the vehicle record.
+Check fire extinguisher bracket and cylinder condition, including pressure-gauge indication.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Fire extinguisher bracket
+Bracket mounting properly secured.
+Visual
+Fire extinguisher capacity
+Board lists 4 kg + 4 kg + 2 kg.
+Visual / document
+Pressure gauge
+Needle should be in green zone.
+Visual
+Safety hammer
+As per drawing; no damage.
+Visual
+Windshield appearance
+No cracks, damage or scratches.
+Visual
+Cleaner / primer
+Sika Cleaner 011 then Sika Primer 207; 10-minute flash-off shown for each.
+Visual / stopwatch
+Windshield sealant
+Sikaflex 263 Black; uniform 7 mm bead; no air bubbles.
+Visual
+VIN number plate
+Bus-body/chassis and motor numbers as per chassis VIN plate.
+Visual
+Process understanding / clarificationWindshield bonding is safety-critical. Surface preparation, bead continuity, glass positioning and curing protection must follow the approved glazing procedure. Fire-extinguisher pressure and mounting are also safety checks.
+4.7  STAGE 7 – SEATS, WHEELCHAIR LIFTER &amp; IDENTIFICATION
+Stage 7 focuses on seating, seat belts, accessibility equipment and final external identification items.
+Main activities
+Mount passenger seats and driver seat/seat-belt assembly in their designated positions.
+Check driver-seat horizontal sliding and recline functions; verify that the seat belt locks and unlocks correctly.
+Fit wheelchair lifter and verify its operation according to the SOP.
+Apply stickers, reflective tapes and badges in correct locations using the drawing/layout.
+Inspect seat mounting, belt routing, appearance and accessibility clearances.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Wheelchair lifter M10 bolts
+75–85 Nm.
+Torque wrench
+Wheelchair lifter function
+Should operate as per SOP.
+Visual / functional
+Wheelchair lifter appearance
+No damage or peel-off.
+Visual
+Driver seat and belt
+Horizontal sliding/recline; belt locks and unlocks correctly.
+Manual
+Driver seat mounting torque
+38 Nm.
+Torque wrench
+Driver belt assembly torque
+45–50 Nm.
+Torque wrench
+Stickers / reflective tapes / badges
+Clean area before pasting; no scratches or bubbles; as per drawing/layout.
+Visual
+Process understanding / clarificationTorque values are component-specific. Do not interchange the driver-seat mounting value, belt-assembly value and wheelchair-lifter mounting range. Use a calibrated torque wrench.
+4.8  STAGE 8 – WIPER KIT, HEADLAMP ALIGNMENT &amp; UNDER-PIT WORK
+Stage 8 completes the listed mechanical/electrical trim fitments before final quality checks. The activity sheet lists wiper kit module, front headlamp alignment, front bezel fitment and under-pit work.
+Main activities
+Install wiper kit module and ensure the linkage and related components are correctly fitted.
+Align front headlamps using the approved alignment procedure and fit the front bezel.
+Complete assigned under-pit operations, checking routing and fitment of components requiring access from below the vehicle.
+Ensure no harness, pipe or adjacent component is fouled by moving wiper linkages or fitted trim parts.
+Hand over the vehicle for the final CTQ checks recorded on the Stage 9 board.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Wiper kit module
+Fitment as per work instruction; linkage moves without obstruction.
+Visual / manual
+Headlamp alignment
+Set using approved headlamp alignment equipment.
+Alignment check
+Front bezel
+Correct fitment, flushness and finish.
+Visual
+Under-pit work
+Complete as per station checklist/model requirements.
+Visual / checklist
+Process understanding / clarificationThe supplied photographs do not include a separate Stage 8 CTQ board. This description follows the stage-wise activity sheet; final acceptance checks are taken from the separate Stage 9 board.
+4.9  STAGE 9 – FINAL ELECTRICAL, LAMP &amp; WIPER QUALITY CHECK
+The supplied CTQ board labelled Stage 9 lists final inspection points for fog lamps, headlamps, electrical function and wiper-arm operation. It is treated here as the final trim-line quality checkpoint after the eight physical assembly stages.
+Main activities
+Inspect fog-lamp fitment, confirm wiring connection is positively locked and check the lamp for cracks, scratches or damage.
+Check headlamp alignment after setting and confirm that the lamps are not misaligned.
+Carry out electrical function test using the prescribed check sheet.
+Operate wiper arm and confirm the link rod does not foul the wiring harness.
+Run the wiper and confirm that it returns to its home position after operation.
+Recheck that the wiper electrical connection is positively locked.
+Critical-to-quality checks
+Parameter / component
+Specification / acceptance criteria
+Inspection
+Fog lamp fitment
+Wiring connection positively locked; no cracks, scratches or damage.
+Visual
+Headlamp fitment
+No misalignment after headlamp setting.
+Visual
+Electrical function test
+All electrical checking as per check sheet.
+Manual
+Wiper-arm operation
+Link rod must not foul wiring harness; wiper returns to home position.
+Visual / functional
+Wiper-arm connections
+Wiring connection positively locked.
+Visual
+Process understanding / clarificationThis checkpoint verifies components installed across multiple stations. Any failure should be recorded, corrected and rechecked before the vehicle proceeds.
+5. Downstream checks after the trim stages
+Checkpoint
+Purpose / typical focus
+Evidence in supplied photographs
+Trim Quality Gate
+Consolidated review of fitment, appearance, functionality and CTQ completion before the next process.
+Listed after Stage 8 on the stage-wise activity sheet.
+Shower test
+Checks water ingress/leakage around glazing, roof joints, doors and sealed interfaces.
+Shower station is listed; detailed test criteria are not shown.
+PDI – Pre-Delivery Inspection
+Broader vehicle inspection before release, including completion of checks and defect closure.
+PDI is listed; detailed PDI checklist was not supplied.
+Executive / final handover
+Final production coordination and completion/closure activity.
+Executive row is listed; exact duties are not specified.
+6. Key quality parameters – quick reference
+Item
+Recorded value / requirement
+Stage / board
+Floor vinyl flash-up time
+10–15 minutes
+Stage 1
+Destination-board bracket torque
+25–30 Nm
+Stage 1
+Glass cleaner flash-off
+10 minutes
+Stage 2 / Stage 6
+Primer flash-off
+10 minutes
+Stage 2 / Stage 6
+Glazing sealant bead
+Uniform 7 mm; no air bubbles
+Stage 2 / Stage 6
+Roof/side insulation
+40 mm FR grade; no missing/loose/damaged pieces
+Stage 2
+ORVM torque
+25 Nm ± 2 Nm
+Stage 3
+Seat fasteners
+M8: 25–30 Nm; M10: 75–85 Nm
+Door/seat CTQ board labelled Stage 5
+Seat-leg clearance
+280 mm
+Door/seat CTQ board labelled Stage 5
+Gangway free space
+Minimum 350 mm
+Door/seat CTQ board labelled Stage 5
+Wheelchair-lifter M10 bolts
+75–85 Nm
+Stage 7
+Driver seat mounting torque
+38 Nm
+Stage 7
+Driver belt assembly torque
+45–50 Nm
+Stage 7
+7. Improvement Projects Undertaken on trim line 
+REPORT ON IMPROVEMENT PROJECTS UNDERTAKEN AT TRIM LINE ASHOK LEYLAND – LUCKNOW PLANT
+1. Rust and Poor Paint Finish Issue on Footstep Area
+Before:
+- Paint overspray and poor paint finish were observed in the footstep area during painting and PDI operations.
+- Absence of a proper covering arrangement resulted in paint defects and rework.
+After:
+- A reusable template/cover was developed using waste material to protect the footstep area during painting.
+- The template prevents paint overspray and reduces paint defects and rework.
+2. Seat Rail Bottom Inner GI Panel Standardization Across All Oyster Models – Elimination of Manual Trimming
+Before:
+- Seat rail bottom inner GI panel dimensions varied across different Oyster models.
+- Operators manually trimmed approximately 12–14 mm of material to achieve proper assembly clearance.
+- This resulted in additional labor, material wastage, uneven finishing and quality defects.
+After:
+- Panel dimensions were standardized across all Oyster models.
+- CNC cutting programs were updated according to the approved dimensions.
+- Proper assembly clearance eliminated the need for manual trimming and improved consistency.
+3. Safety Improvement in Trim Line Stage 5 – Elimination of Overhead Drilling Activity for Hatrack Strip Fitment
+Before:
+- Hatrack strips were installed through overhead drilling inside the vehicle.
+- Operators had to work in awkward positions while handling drilling equipment.
+- This created risks associated with metal chips, flying particles, burrs and tool slippage.
+After:
+- Overhead drilling inside the vehicle was eliminated.
+- Pre-drilling was shifted outside the vehicle using a jig arrangement.
+- This improved operator ergonomics and reduced workplace safety risks.
+4. Elimination of Unsafe Working Conditions and Reduction of Fatigue During Seat Layout Marking
+Before:
+- Operators manually carried heavy passenger seats beside the bus to mark reference holes according to the layout.
+- Repeated lifting and carrying made the process time-consuming and ergonomically unsafe.
+After:
+- A lightweight template, designed as a replica of the seat, was introduced for reference-hole marking.
+- Operators no longer need to lift and carry heavy passenger seats for layout marking.
+- This reduced physical strain, improved ergonomics and shortened marking time.
+5. Deskilling of Hinduja Group Badge Pasting
+Before:
+- Badges were applied manually by operators.
+- Manual application frequently resulted in tapered, uneven and inconsistent badge positioning.
+After:
+- An in-house template was developed for badge application.
+- The template ensures proper alignment, uniform positioning and consistent application quality.
+- Reduced operator dependency and improved productivity.
+6. Improvement in Yield of Window Guard Rail Tube
+Before:
+- The existing window guard rail tube cutting arrangement resulted in excess material consumption and scrap generation.
+- Inefficient material utilization affected the overall production yield.
+After:
+- The positioning and cutting arrangement of the window guard rail tube were optimized.
+- Better utilization of available tube material reduced scrap generation.
+- The project improved material yield from approximately 77% to 93%.
+Overall Project Focus Areas:
+The projects collectively focused on:
+1. Quality improvement and defect prevention.
+2. Reduction of material wastage and production costs.
+3. Workplace safety and operator ergonomics.
+4. Process standardization and elimination of non-value-added activities.
+5. Productivity improvement and process optimization.
+6. Better material utilization and production yield.
+8. Observations and learning outcomes
+Trim-line work is organized station-wise so components are installed in a planned sequence and downstream teams receive a progressively completed vehicle.
+CTQ boards specify the parameter, acceptance condition and inspection method, making quality checks part of the production process.
+Visual inspection checks appearance, fitment, scratches, cracks, gaps and connector locking; manual/functional checks confirm operation of doors, seats, belts, wheelchair lifter and wipers.
+Torque control is essential for safety- and function-related joints. Values differ by component and must be applied using a calibrated torque wrench.
+Glazing and panel bonding depend on surface preparation, correct cleaner/primer sequence, flash-off time and a continuous sealant bead.
+Electrical harness routing and connector locking are recurring quality concerns because later fitments can create fouling, loose connections or damage.
+Passenger safety and ergonomics are reflected in checks for seat-leg clearance, gangway width, wheelchair-lifter operation, emergency equipment and door operation.
+9. Conclusion
+The Trim Line integrates body finishing, glazing, interior fitment, electrical accessories, seating and safety equipment into a controlled production sequence. The eight assembly stages progressively complete the bus, while the final CTQ inspection checks key lighting, electrical and wiper systems. Trim Quality Gate, Shower test and PDI provide further opportunities to identify and close defects before the vehicle advances toward completion.
+The supplied photographs provide a useful record of the line layout, stage-wise activities and selected CTQ specifications. For formal submission, supplement this report with applicable model work instructions, current station SOPs, approved material data sheets and your own observations.
+10. Record and source note
+Shop floor info boards used: Trim Line overview flex, stage-wise activity sheet and CTQ boards labelled Stage 1, Stage 2, Stage 3, Stage 5, Stage 6, Stage 7 and Stage 9. Tool photographs in Section 3 are listing images product-style images and are not evidence of the exact brands/models used at the plant.
+Salient Features of Ashok Leyland Lucknow Plant 
+State-of-the-art Facilities:
+MPAS (Manufacturing Process Assurance System)
+Ensures accuracy and reliability throughout the manufacturing process.
+Verifies the selection of the correct tools and fixtures at each workstation.
+Minimises human errors and maintains consistent product quality.
+AMR (Autonomous Mobile Robot)
+Used for automated material handling and transportation within the plant.
+Assists in material movement and monitoring.
+Reduces manual intervention and improves operational efficiency.
+3. IoT-Enabled Chassis Assembly Line
+The chassis assembly line is integrated with MPAS and IoT technology.
+Accommodates chassis variants ranging from 7 to 15 metres.
+Enables real-time monitoring, better process control and improved manufacturing accuracy.
+4.CNC Plywood and Metal laser cutting machine 
+Uses CNC-controlled laser technology for precise plywood and metal cutting.
+Ensures dimensional accuracy and uniformity.
+Reduces material wastage and manual effort.
+5. Electric Heat Stretching at Panel Line
+Uses an electric heat stretcher to stretch bus body panels.
+Produces wrinkle-free, properly stretched side panels.
+Prevents panels from becoming loose and ensures better finishing.
+6. Conveyorized Robotic Paint Line for Double-Decker Buses
+Employs a conveyorized system integrated with robotic painting technology.
+Ensures uniform paint application and consistent surface finishing.
+Improves productivity while reducing manual intervention.
+7. AR (Augmented Reality)
+Uses augmented reality technology to provide digital visual assistance during manufacturing and inspection.
+Helps visualise assembly instructions and relevant information over actual components.
+Improves operator understanding, accuracy and efficiency.
+8. CNC Cubing Fixture
+Designed to accommodate bus variants ranging from 7 to 15 metres.
+Used for making bus body consisting of several interconnected structural components, such as:
+Side panels
+Roof structure
+Front and rear panels
+Floor structure
+Door openings
+Window openings
+Equipped with PLC-based safety interlocks.
+Offers a setup time of less than 20 minutes.
+Ensures consistent dimensional accuracy and quality across different bus variants.
+Bus Body Composition – Materials Used in Bus Manufacturing
+A bus body is a structural assembly consisting of different materials selected according to their strength, weight, corrosion resistance, durability, safety and cost.
+In a manufacturing facility such as Ashok Leyland, different materials are used for the chassis, body framework, exterior panels, flooring, interior components and finishing.
+1. Major Materials Used in Bus Body Manufacturing
+Component                       Material Used                                               Purpose
+Chassis
+High-strength structural steel
+Supports the entire bus structure
+Body framework
+Mild steel/AFR
+Provides structural strength
+Side panels
+PPGI 
+Exterior body covering
+Roof panels
+Aluminum/FRP
+Roof structure and covering
+Front and rear panels
+FRP/Aluminum
+Exterior body styling and protection
+Flooring
+Plywood / Composite boards
+Provides floor support
+Windows
+Toughened glass / Laminated glass
+Visibility and passenger safety
+Interior panels
+FRP / ABS / Plastic
+Interior finishing
+Bumpers
+FRP / Polymer
+Impact protection and styling
+Seats
+PET Plastic frame, foam and fabric
+Passenger comfort
+(PPGI: Pre-Painted Galvanized Iron, FRP: Fiber reinforced plastic, ABS: Acrylonitrile Butadiene Styrene)
+Some Suppliers at AL Lucknow Plant 
+Inalco Pvt. Ltd. (Bhiwadi)  Aluminum sheets (AFR)
+Aargee Equipments (Hosur): Tube-light, SOS switch, LED etc.
+TG Enterprises (Faridabad)  PPGI Sheets, CR and HR Sheets (Spl. Grade)
+Ajay Decorative Laminates Pvt. Ltd. (Malad, Mumbai)  PVC laminated GP sheets 
+Bharati, Safex  6 KG Fire extinguisher cylinder 
+Swarna  Dashboard
+Pacoline (Pune)  Side mirror
+Nitin Pressings (Pune)  Air Tank
+Celstar (Alwar)  Harness
+At the store areas First In First Out (FIFO) policy is applied 
+Additional Learnings from Shop-Floor Boards, Charts, Progress reports &amp; Nalanda Training Centre
+During my visit to the Ashok Leyland Lucknow plant, I also gained insights into the various production monitoring systems, performance indicators, safety records and continuous improvement initiatives displayed on the shop floor. The information presented through visual management boards, charts, labels and progress reports helped me understand how manufacturing performance is measured, monitored and improved on a daily basis.
+1. Manufacturing Performance Indicators
+A. OOE (Overall Operations Effectiveness)
+OOE measures the effectiveness of manufacturing operations considering the actual time available for production. It helps identify losses arising from equipment downtime, reduced production speed and quality-related issues.
+B. OEE (Overall Equipment Effectiveness)
+OEE measures how effectively manufacturing equipment is utilised. It is calculated using three parameters:
+Availability: Percentage of planned production time during which equipment is operational.
+Performance: Measures whether equipment operates at its expected production speed.
+Quality: Percentage of defect-free products manufactured.
+OEE = Availability × Performance × Quality.
+C. TEEP (Total Effective Equipment Performance)
+TEEP measures the overall utilisation of equipment against the total calendar time available (24 hours a day, 7 days a week). It helps assess the potential capacity of equipment and identify opportunities for improving utilisation.
+D. KPI (Key Performance Indicators)
+KPIs are measurable parameters used to evaluate the performance of manufacturing operations, quality, safety and productivity. Various KPI charts and trends were displayed on the shop floor to monitor performance and identify areas requiring corrective action.
+2. Safety and Quality KPIs Monitored
+The plant displayed regular safety and quality performance reports through charts and trend boards. Important parameters monitored included:
+Reportable Accidents: Workplace accidents meeting the prescribed reporting criteria.
+Non-Reportable Accidents: Minor incidents that do not fall under the prescribed reportable accident criteria.
+Near-Miss Incidents: Events that could have resulted in injury or damage but did not.
+First-Aid Accidents: Minor workplace injuries requiring basic first-aid treatment.
+VPRC: A plant-specific performance indicator displayed on the monitoring boards.
+DPTV: A plant-specific performance indicator monitored through production reports.
+Field Issues Reported: Quality or performance-related problems identified after vehicles reach the field or customers.
+POH Cost: Cost associated with Post-Order Handling, as tracked by the plant.
+DPV (Defects Per Vehicle): Measures the number of defects identified per vehicle.
+Customer Gate Defects: Defects identified during customer inspection or at the customer's receiving gate.
+The charts and historical trends helped employees understand the plant's current performance, compare results against targets and take necessary preventive and corrective actions.
+3. Kaizen – Continuous Improvement Initiatives
+Another important learning was the implementation of the Kaizen philosophy, which focuses on continuous improvement through small, systematic and consistent changes in manufacturing processes.
+Different categories of Kaizen were displayed on dedicated improvement boards, with specific employees identified as Kaizen Ambassadors responsible for promoting and monitoring improvements in their respective areas.
+The following categories were observed:
+Q-Kaizen (Quality Kaizen): Focuses on improving product quality, reducing defects, eliminating process variations and preventing quality-related problems.
+C-Kaizen (Cost Kaizen): Focuses on reducing manufacturing costs, minimising material wastage, improving resource utilisation and eliminating unnecessary expenses.
+D-Kaizen (Delivery Kaizen): Aims to improve production flow, reduce delays, eliminate bottlenecks and ensure timely delivery of vehicles.
+M-Kaizen (Morale Kaizen): Focuses on improving employee motivation, participation, workplace satisfaction and involvement in improvement activities.
+5S Kaizen: Focuses on workplace organisation and cleanliness through five Japanese principles:
+Seiri (Sort): Remove unnecessary items.
+Seiton (Set in Order): Arrange necessary items systematically.
+Seiso (Shine): Keep the workplace clean.
+Seiketsu (Standardise): Establish standards for maintaining the first three practices.
+Shitsuke (Sustain): Develop discipline to maintain the system.
+Dedicated Kaizen boards showcased improvement projects, employee contributions, implementation status and performance trends. The identification of Kaizen Ambassadors encouraged individual responsibility and employee participation in continuous improvement.
+Overall Learning and Understanding
+One of the important displays observed at the plant was the Plant Head Objectives Board, structured around the ALPS (Ashok Leyland Production System) framework. It highlighted five major pillars, their corresponding objectives and measurable KPIs, along with FY26 targets, actual performance and FY27 targets.
+The five pillars and their objectives were:
+Safe Workplace – Zero-Harm Culture: Focuses on maintaining a safe working environment through monitoring the Frequency Severity Index and EHS (Environment, Health and Safety) certification.
+Quality Culture – Improve Build Quality: Focuses on reducing defects and improving vehicle quality. KPIs include:
+DPV – Chassis
+DPV – Fully Built Bus
+ALVES Score – Fully Built Bus
+Pre-Sale Warranty Claims (VPRC)
+IATF Certification
+Cost Innovation – Cost Optimization: Focuses on reducing manufacturing and conversion costs through improvement projects. Indicators include conversion cost per chassis, conversion cost per fully built bus and cost savings achieved through projects.
+Agile Delivery – On-Time Delivery: Focuses on production planning, capacity utilisation and timely delivery. KPIs include volume adherence for chassis, monthly service level for fully built buses, new model introduction and capacity enhancement and utilisation.
+Empowered Teams – Enhance Excellence Culture: Focuses on employee participation, organisational excellence and workplace engagement. KPIs include ALPS audit adherence, Employee Satisfaction Index and Total Employee Involvement.
+The board also displayed actual performance against targets. For instance, the FY26 actual DPV was recorded as 12.6 for chassis and 85 for fully built buses, while the FY27 targets were 5 and 30, respectively. The FY27 target for the ALVES Score was 250, and the target for pre-sale warranty claims (VPRC) was 4.
+This helped me understand how the plant monitors performance across safety, quality, cost, delivery and employee engagement, ensuring that individual departments work towards common organisational objectives.
+Observing these boards, charts, labels and progress reports helped me understand that automobile manufacturing involves much more than assembly-line operations. Production efficiency, equipment utilisation, workplace safety, product quality, cost control and timely delivery are continuously monitored through measurable indicators.
+I also learned how visual management and employee-driven Kaizen initiatives create accountability, encourage problem-solving and support a culture of continuous improvement. These practices demonstrated how manufacturing organisations systematically work towards operational excellence, improved productivity and customer satisfaction.
+Other  Departments :
+Shop 1:
+Machine shop
+CNC Plywood Cutting Machine
+CNC fiber laser cutting machine
+Vertical drilling machine
+Shearing machine 
+CNC Cubing Fixture
+Roll Forming machine
+CNC Press Brake machine
+Roof and Shoulder Panel forming machine 
+3 roller bending machine
+Tube cutting machine
+Single axis tube bending machine
+Frame Assembly 
+Stage 1-Flitch matching
+Stage 2-Cross member Assembly, Valve and Bracket fitment
+Stage 3-All Cross member, Radiator &amp; Engine Mounting Bracket Fitment, L clamp fitment 
+Stage 4- Remaining and VIN Marking
+Stage 5-Air tank and torquing 
+Panel Line
+Stretch panel, mudguard panel assy.
+Body wiring &amp; wiper fitment/ Skirt panel fitment
+Roof center panel assy. &amp; flap door fitment
+Front and rear FRP fitment
+Bumper/plywood/outer panel fitment
+ALU Beading Ft./FOP Head and tail lamp bezel
+Driver and Emergency door fitment
+Structure Line
+Shell Add on
+Shell Add on and Wheel hump fitment 
+Shell Add on
+Shell Add on and passenger foot step fitment
+Body alignment &amp; Grinding
+Shop 2:
+Trim Line
+Initial exterior fitments, vinyl flooring and wire routing
+Window glass fitment, NVH insulation and floor/service components
+Interior roof/side panels, domes, profiles and mirror assemblies
+Doors, driver-area accessories and emergency equipment
+Hatrack, dashboard, nacelle cover and partitions
+Roof hatch, SOS switch, interior lamps and windshields
+Seats, seat belts, wheelchair lifter, reflectors and stickers
+Wiper kit, headlamp alignment, front bezel and under-pit work
+Final electrical, lamp and wiper CTQ inspection
+Paint Line
+Preparation 01
+Preaparation-02
+Robotic Painting Booth
+Baking Oven-01 (FOR EV: 55 DEGREE, 55 MINUTES PAINT BAKING,
+ FOR DIESEL 80 DEGREE, 30 MIN PAINT BAKING)
+Cooling Booth-01 (MINIMUM 15 MIN COOLING REQUIRED)
+Top Coat Booth (MANNUAL TOP COAT PAINT APPLICATION)
+Chassis Assembly Line
+Axle Assembly
+EATS/Traction motor Assembly
+Steering box, Drag link &amp; Battery Fitment
+Engine, CSO cable &amp; Radiator Fitment
+FES/chiller assembly (Fitment of COWL &amp; UJ connection with steering box)
+Propeller shaft, greasing, clutch/ hydraulic coolant filling, 
+ECOS Test, Front, Rear, &amp; Spare Wheel fitment 
+Vehicle flashing &amp; troubleshooting 
+Chassis Offtrack
+Shop 3:
+VTS shop
+STAGE 01- Air Leak and Wheel Alignment
+STAGE 02- Lock to Lock and smoke test
+STAGE 03- MBT and ABS Calibration
+STAGE 04- Chassis PDI/Quality gate</pre></details><details class="source-transcript"><summary>Open the complete supplied additional-projects transcript</summary><pre>PROJECTS UNDERTAKEN
+Before-and-After Improvement Synopsis
+Overview. The following projects document shop-floor improvements identified during operations, along with the corrective measures introduced to improve safety, ergonomics, material handling, quality and workplace organization.
+1. Oil Spillage Prevention During Filling
+BEFORE
+Oil dripping after the filling operation resulted in material wastage and the possibility of oil spillage around the workstation.
+AFTER
+A collection tray was placed beneath the filling area to collect excess oil dripping and prevent spillage.
+2. Proper Routing and Securing of Harnesses and Hoses
+BEFORE
+Improper routing of harnesses and hose pipes near the propeller shaft in ICE vehicles could cause interference with nearby components.
+AFTER
+Additional clamps, clips and straps were provided at specified locations to secure the harnesses and hoses and maintain proper routing.
+3. Material Segregation and Trolley Management
+BEFORE
+Different materials were mixed together on the trolley, making organization and identification difficult.
+AFTER
+Materials were organized and segregated on the trolley in line with the 1S and 2S practices noted in the source notes.
+4. Ergonomic Improvement in Operator Working Posture
+BEFORE
+Operators had to kneel on the floor while carrying out tagging operations, resulting in an uncomfortable working posture.
+AFTER
+A stool-type trolley was provided to support the operator during tagging, improving posture and workplace ergonomics.
+5. Pedestal Pre-Fitment to Reduce Fall Hazards
+BEFORE
+Pedestal fitment was carried out on the chassis, creating a potential fall hazard during the operation.
+AFTER
+Pre-fitment of the pedestal was introduced at the Alwar plant to reduce on-line fitment activity and minimize the associated safety risk.
+6. Hydraulic Lifter for AdBlue Tank Handling
+BEFORE
+The EATS/AdBlue tank was handled from the top or side with the assistance of a tackle. This arrangement created a risk of finger pinching during positioning and fitment.
+AFTER
+A hydraulic lifter was provided for handling and positioning the AdBlue tank, reducing manual handling difficulty and the risk of finger-pinching injuries.
+Classification of Improvements
+PROJECT
+IMPROVEMENT CATEGORY
+Oil Spillage Prevention
+Waste Reduction
+Harness and Hose Routing
+Quality and Safety
+Material Segregation
+5S and Workplace Organization
+Operator Working Posture
+Ergonomics
+Pedestal Pre-Fitment
+Process Improvement and Safety
+Hydraulic Lifter for AdBlue Tank
+Material Handling and Safety
+Editorial note: The descriptions have been standardized for report presentation while retaining the information recorded in the handwritten notes. Confirm the exact shop-floor terminology for “1S/2S” and the EATS assembly before final submission.</pre></details></div></section>
+<section class="section"><div class="wrap"><div class="head"><div><div class="eyebrow">Sources and care</div><h2>How to read this report</h2></div></div><div class="two"><article class="card"><h3>Evidence</h3><p>Company-published context links to Ashok Leyland. Process descriptions and board figures come from supplied internship reports. Animations are illustrative. The locally packaged 3D asset is a generic CC0 city bus, not an Ashok Leyland product representation. Source and license: <a href="https://tevy.dev/models/city-bus" target="_blank" rel="noreferrer">tevy Low-Floor City Bus · CC0 ↗</a>. Approval is needed before public sharing.</p></article><article class="card"><h3>Publication</h3><p>This draft includes the full supplied report transcript in expandable panels and uses a locally packaged generic CC0 city-bus model with a procedural fallback. It does not reproduce plant-board photos. Confirm content and hosting audience with the mentor before public release.</p></article></div><p class="fine">Company context: <a href="https://www.ashokleyland.com/in/manufacturing" target="_blank" rel="noreferrer">Ashok Leyland manufacturing overview ↗</a></p></div></section></main><footer class="footer"><div class="wrap">Sahaj Pharkya · Winter internship report · Educational overview; follow approved plant procedures.</div></footer>
+<script>
+const rack=document.createElement('section');rack.className='tool-learning';rack.innerHTML='<div class="head" style="margin-top:42px"><div><div class="eyebrow">My Learnings · station-side toolkit</div><h2 style="font-size:2.5rem">The trim-line tool rack</h2></div><p class="intro">What each item contributes to a clean fit, reliable bond and verified finish.</p></div><div class="tool-rack"><article class="tool-rack-card"><span class="tool-icon">◉</span><h3>Sika Cleaner 011</h3><p>Prepares specified glass and structure edges. Keep the surface clean through the approved flash-off.</p></article><article class="tool-rack-card"><span class="tool-icon">▱</span><h3>Sika Primer 207</h3><p>Applied to specified bonding zones after cleaning; the report boards record a 10-minute flash-off.</p></article><article class="tool-rack-card"><span class="tool-icon">〰</span><h3>Sikaflex 263 Black</h3><p>Glazing adhesive/sealant. Report boards call for a uniform 7 mm bead without air bubbles.</p></article><article class="tool-rack-card"><span class="tool-icon">▰</span><h3>Sika 258 EP Black</h3><p>Named for the Stage 3 ABS roof panel bond; the report records a uniform 7 mm bead.</p></article><article class="tool-rack-card"><span class="tool-icon">⌁</span><h3>Fevicol SP-05 / SP-5*</h3><p>Floor vinyl adhesive named on the source board. Confirm exact label with the current plant material spec.</p></article><article class="tool-rack-card"><span class="tool-icon">⟲</span><h3>Rivet gun + torque wrench</h3><p>Join specified brackets and panels; tighten safety-related fasteners to the current work instruction.</p></article></div><p class="fine">*Product names and station values reflect the supplied report and photographed boards. Follow current SDS, plant PPE and approved SOP; this learning rack is not a chemical handling or application instruction.</p>';
+document.querySelector('#learnings .pillars').after(rack);const stages=[['Initial fitments, wire routing and vinyl flooring','From side view, trace the roof harness and grommets; turn overhead; an illustrated worker applies SP5 Fevicol and positions the vinyl mat and a bubble-check sweep passes. Return to side for lamps, reflectors, mud flaps and driver items. Timing/product and technique are illustrative pending SOP confirmation.','Report records a 10–15 minute flash-up and checks for bubbles/damage. Worker and top-view sequence are illustrative; the SP5 Fevicol label is user-specified; confirm product and current SOP before treating as process instruction.'],['Window glass and NVH insulation','Prepare and bond glass; fit roof/side insulation, service cover and mirror-related components.','Report notes 7 mm bead and 40 mm FR insulation; verify the current board/SOP.'],['Interior panels, domes, profiles and mirrors','Fit roof/side panels, inner domes, finishing profiles and mirrors.','Cutaway shows interior layers. Some checks have Stage 4/Stage 5 source-label discrepancy.'],['Doors, driver area and emergency accessories','Fit doors, grab handle, sun visor, fan, first-aid box and emergency equipment.','Check operation, secure mounting and clearances. Activity sheet and CTQ board labels differ.'],['Hatrack, dashboard and partitions','Add hatrack, guard rail, dashboard, nacelle cover and partitions.','Check fit, alignment and interference with wiring or passenger movement.'],['Roof hatch, switches and windshields','Fit hatch, SOS switch, lamps and windshields; verify VIN plate.','Report describes cleaner/primer and bead preparation; approved current process governs.'],['Seats, belts, wheelchair lifter and identification','Install seats, belts, accessibility equipment, reflective tape and badges.','Fastener details are component-specific; this site is not a torque instruction.'],['Wipers, headlamp alignment and under-pit work','Fit wiper kit and bezel; align headlamps and complete assigned under-pit checks.','Check movement and fouling. Supplied report has no separate Stage 8 CTQ board.'],['Final electrical, lamp and wiper checkpoint','Inspect lamps, electrical functions, wiper travel and return-to-home.','This is the final checkpoint after eight physical stages. Then Quality Gate, Shower Test and PDI.']];
+const projects=[['Footstep paint cover','Overspray and poor finish caused rework.','Reusable waste-material cover protects the footstep during painting; the report says it prevents overspray and reduces defects/rework.','Q · quality'],['Seat-rail GI panel standardization','12–14 mm manual trimming across models.','Seat-rail bottom inner GI dimensions were standardized across Oyster models and CNC programs updated; the reported 12–14 mm manual trim was no longer needed.','C · cost / Q'],['Hatrack pre-drilling jig','Overhead drilling brought awkward posture and tool/particle risks.','A jig moved strip pre-drilling outside the bus, removing overhead drilling and reducing awkward posture, chip and tool-slip risks.','M · morale / Q'],['Seat-layout marking template','Heavy seats were carried to mark holes.','A lightweight seat-replica marks reference holes without repeated seat lifting; report describes reduced strain and marking time.','M · morale / D'],['Badge-pasting template','Manual badges could be tapered or uneven.','An in-house template guides badge placement to reduce uneven positioning and operator dependency.','Q · quality / D'],['Guard rail tube yield','Cutting arrangement produced scrap; yield about 77%.','Optimized tube positioning/cutting raised reported yield from about 77% to about 93%, with lower scrap.','C · cost / Q'],['Oil spillage tray','Drips after filling wasted oil and risked spills.','A tray below the fill point collects drips to reduce oil waste and floor-spill risk.','C · cost / 5S'],['Harness and hose routing','Poor routing near propeller shaft could interfere.','Additional clamps, clips and straps secure ICE harnesses/hoses near the propeller shaft to maintain clearance and reduce interference risk.','Q · quality / M'],['Trolley material segregation','Mixed materials made identification difficult.','Trolley materials are separated and arranged per the report’s 1S/2S note; local terminology requires confirmation.','5S'],['Stool-type tagging trolley','Tagging required uncomfortable kneeling.','A stool-type trolley supports tagging so the operator does not need to kneel on the floor.','M · morale'],['Pedestal pre-fitment · Alwar','On-chassis fitment created a fall-risk exposure.','Source says pedestal pre-fitment was introduced at Alwar to move fitment off the chassis line and reduce fall exposure; cross-plant example.','M · morale / D'],['Hydraulic AdBlue-tank lifter','Tackle handling created positioning/finger-pinch risk.','A hydraulic lifter positions the EATS/AdBlue tank, reducing manual handling difficulty and finger-pinch exposure described in the report.','M · morale']];document.querySelector('#projects').innerHTML=projects.map((p,i)=>`<article class="project"><h3>${p[0]}</h3><p><span class="before">Before:</span> ${p[1]}</p><p><span class="after">After:</span> ${p[2]}</p><span class="chip">${p[3]} · proposed</span></article>`).join('');
+const stageDetails=[
+`<h4>Activities recorded</h4><p>Route roof wiring harnesses for the specified LH/RH systems as per ESK routing; protect harness pass-through holes with rubber grommets. Apply vinyl using the specified adhesive and allow the reported flash-up. Fit side markers, side repeaters, top marker lamps, tall-lamp assemblies, destination board and brackets, rain channel, licence-plate lamp, driver seat, rear light/bezel, mud flap, headlamp, reverse beeper / OVRM brackets and reflectors as applicable.</p><h4>CTQ examples from the report</h4><ul><li>Fevicol SP-05 is named on the board; vinyl should have no cracks, damage or bubbles; report records 10–15 min flash-up.</li><li>Destination board: four positions (front, front inner, LH side, rear side); bracket torque recorded as 25–30 Nm.</li><li>Positive electrical connector lock; no lamp cracks, scratches or damage.</li></ul>`,
+`<h4>Activities recorded</h4><p>Prepare glass and body bonding edges; use Sika Cleaner 011, then Sika Primer 207 at specified edges; apply Sikaflex 263 Black as a continuous uniform bead; place glass without disturbing the bond. Fit 40 mm FR-grade roof/side NVH insulation, floor service cover, ORVM/BVM, mirror-floor profile and peep window as assigned.</p><h4>CTQ examples from the report</h4><ul><li>Cleaner and primer flash-off each recorded as 10 min.</li><li>Uniform 7 mm sealant bead, no air bubbles; glass free from cracks, scratches and damage.</li><li>NVH: all box sections filled; no loose, missing or damaged pieces; flush with structure tubes.</li></ul>`,
+`<h4>Activities recorded</h4><p>Fit interior roof/side panels, front and rear inner domes, roof and side profiles; prepare ABS bonding edges; apply Sika 258 EP Black as listed; install LH/RH ORVM assemblies and confirm rear view from the driver position.</p><h4>CTQ examples from the report</h4><ul><li>Cleaner / primer flash-off recorded as 10 min; uniform 7 mm bead with no air bubbles.</li><li>ORVM rear visibility; torque recorded as 25 Nm ± 2 Nm.</li><li>Panel appearance free of cracks, scratches and damage.</li></ul>`,
+`<h4>Activities recorded</h4><p>Fit driver and emergency doors; IRVM, sun visor, stopper and grab handle; first-aid box, driver fan, emergency hammer, passenger door, toolbox and fire extinguisher. Check doors move and lock freely and accessories remain secure and accessible.</p><h4>CTQ examples from the report</h4><ul><li>Driver door must not foul and its lock must function.</li><li>Sun visor guides smoothly without sticking; first-aid box and driver fan mounts are tightened.</li><li>Passenger door opens and closes smoothly.</li></ul><p class="fine">Report notes the activity sheet calls this Stage 4 while one CTQ board is labelled Stage 5.</p>`,
+`<h4>Activities recorded</h4><p>Fit hatrack and window guard rail, dashboard assembly, nacelle cover, bonnet FDSS, stanchion, driver and passenger partitions. Check location, alignment, mounting, edges, wiring clearance and passenger movement.</p><h4>CTQ examples</h4><p>Secure fitment, alignment, finish, no damage or interference. Exact torque values were not visible in the supplied photographs; use applicable drawing/SOP.</p>`,
+`<h4>Activities recorded</h4><p>Fit roof hatch with butyl tape at specified joint, SOS switch, interior lamps, front/rear windshield, VIN plate and fire extinguishers.</p><h4>CTQ examples from the report</h4><ul><li>Windshield clean, without cracks/scratches/damage; cleaner and primer flash-off each recorded 10 min.</li><li>Sikaflex 263 Black uniform 7 mm bead with no air bubbles.</li><li>VIN body/chassis and motor numbers match chassis VIN plate.</li><li>Fire extinguishers: bracket secure; pressure needle in green zone; listed capacities 4 kg + 4 kg + 2 kg.</li></ul>`,
+`<h4>Activities recorded</h4><p>Mount passenger and driver seats/belts; check driver seat slide/recline and belt lock/release. Fit wheelchair lifter and apply stickers, reflective tape and badges to drawing/layout.</p><h4>CTQ examples from the report</h4><ul><li>Wheelchair lifter M10 bolts 75–85 Nm; function as per SOP; no damage or peel-off.</li><li>Driver seat mounting 38 Nm; belt assembly 45–50 Nm.</li><li>Sticker area clean, no scratches/bubbles, location as per drawing.</li><li>Door/seat board lists seat-leg space 280 mm, gangway minimum 350 mm; M8 25–30 Nm and M10 75–85 Nm.</li></ul>`,
+`<h4>Activities recorded</h4><p>Fit wiper-kit module, align front headlamps, fit front bezel and complete assigned under-pit work. Check moving linkage does not foul wiring.</p><h4>CTQ examples</h4><p>Wiper linkage moves without obstruction; headlamp alignment follows approved equipment/procedure; bezel is flush and undamaged; checklist confirms under-pit work. The supplied report contains no separate Stage 8 CTQ board.</p>`,
+`<h4>Final checkpoint</h4><p>Inspect fog lamps and locked wiring; headlamp setting/alignment; electrical functions to check sheet; wiper arm and link rod clearance from harness; return to home position; locked wiper connections. Record, correct and re-check any failure before proceeding.</p><h4>After the trim stages</h4><p>Trim Quality Gate → Shower Test → PDI → executive/final handover. The report lists these checkpoints but does not supply complete acceptance checklists.</p>`
+];const stageHost=document.querySelector('#stageCards');stageHost.innerHTML=stages.map((s,i)=>`<section class="stage" data-stage="${i+1}" id="${i===8?'final-check':''}"><article><div class="stage-no">Stage ${i+1} · ${i<8?'assembly':'final checkpoint'}</div><h3>${s[0]}</h3><p>${s[1]}</p><details class="stage-report"><summary>Full activities, tools and CTQ notes</summary><div class="stage-report-body">${stageDetails[i]}</div></details><p class="source">${s[2]}<br>Educational illustration · mentor to verify plant wording.</p><div class="stage-nav" aria-label="Trim Line stage navigation">${stages.map((_,j)=>`<button data-jump="${j+1}" ${j===0?'aria-current="true"':''}>${j+1}</button>`).join('')}</div></article></section>`).join('');const stageEls=[...document.querySelectorAll('.stage')];function setStage(n){const trimActions=['Top view · route harness · apply SP5 Fevicol · lay and press vinyl','Prepare edges · draw 7 mm bead · seat glass · place 40 mm NVH','Fit roof/side panels · domes · profiles · check mirrors','Fit doors · driver controls · emergency equipment · check movement','Install hatrack · dashboard · nacelle · partitions','Fit hatch · SOS · lamps · windshields · verify VIN','Install seats · belts · lifter · identification · check clearances','Fit wipers · align lamps · bezel · under-pit work','Test lamps · electrical checks · wiper sweep and park'];document.querySelector('#trimAction').textContent=trimActions[n-1];document.querySelector('#trimCount').textContent=`Stage ${n} / 9`;document.querySelector('#trimLabel').textContent=`Stage ${n} · ${stages[n-1][0]}`;const cam=n===1?'top':n===2?'threequarter':n===3?'interior':n===4?'front':n===5?'interior':n===6?'front':n===7?'top':n===8?'pit':'front';const camLabel={top:'overhead view',threequarter:'three-quarter view',interior:'interior view',front:'front view',pit:'under-pit view'}[cam];document.querySelector('#trimVisual').className='visual cam-'+cam+(n===1?' topview':'');document.querySelector('#trimCount').textContent=`Stage ${n} / 9 · ${camLabel}`;document.querySelectorAll('.part').forEach(x=>x.classList.toggle('on',+x.dataset.part<=n));document.querySelector('#worker').classList.toggle('on',n===1);stageEls.forEach((x,i)=>x.querySelector('article').classList.toggle('active',i===n-1));document.querySelectorAll('[data-jump]').forEach(b=>b.setAttribute('aria-current',+b.dataset.jump===n?'true':'false'));window.updateThreeTrim?.(n)}const stageObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStage(+e.target.dataset.stage)}),{rootMargin:'-38% 0px -38% 0px'});stageEls.forEach(x=>stageObserver.observe(x));setStage(1);document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)document.querySelector(`[data-stage="${b.dataset.jump}"]`).scrollIntoView({behavior:document.body.classList.contains('reduce')?'auto':'smooth'})});
+const build=[['Shop 1 · machine shop','CNC plywood and fiber laser, drilling, shearing, cubing, roll forming, press brake, roof/shoulder panel forming, three-roller bending, tube cutting and single-axis tube bending prepare the parts.'],['Shop 1 · frame assembly','Five report-listed beats match flitches; add cross-members, valves, brackets, radiator/engine mounts, L-clamps, VIN marking and air tank before torquing.'],['Shop 1 · structure line','Shell add-ons progress through wheel-hump and passenger-footstep fitment, then body alignment and grinding.'],['Shop 1 · panel line','Stretch/mudguard, wiring/wiper/skirt, roof-centre/flap door, FRP, bumper/plywood/outer panel, beading/lamp bezels, then driver/emergency doors.'],['Shop 2 · chassis assembly','Axles → EATS/traction motor → steering/drag link/battery → engine/CSO cable/radiator → FES/chiller/cowl/UJ → propeller shaft and reported filling → ECOS test and wheels → flashing/troubleshooting.'],['Shop 2 · paint line','Preparation 01 → Preparation 02 → robotic booth → baking oven → cooling booth → manual top coat. Board notes are displayed in the expandable Paint Line panel.'],['Shop 2 · trim line','The painted body progresses through all eight assembly stages and the Stage 9 final electrical/lamp/wiper checkpoint.'],['Shop 3 · VTS testing','Stage 01 air leak/wheel alignment → Stage 02 lock-to-lock/smoke → Stage 03 MBT/ABS calibration → Stage 04 chassis PDI/quality gate.'],['Complete · road-ready','After the VTS quality gate the story releases the bus to the road, then leaves the three shop menus open for exploration.']];document.querySelector('#buildCards').innerHTML=build.map((s,i)=>`<section class="build-step" data-build="${i+1}" id="${i===8?'build-complete':''}"><article class="build-card"><div class="eyebrow">${i<4?'Shop 1':i<7?'Shop 2':i===7?'Shop 3':'Complete'}</div><h3>${s[0]}</h3><p class="intro">${s[1]}</p><span class="chip">Illustrative sequence</span></article></section>`).join('');const buildEls=[...document.querySelectorAll('.build-step')];const buildObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){let n=+e.target.dataset.build;const cam=n===1?'top':n===2?'threequarter':n===3?'side':n===4?'interior':n===5?'threequarter':n===6?'side':n===7?'interior':n===8?'front':'threequarter';const camName={top:'overhead',threequarter:'three-quarter',interior:'interior',front:'front',side:'side'}[cam];document.querySelector('#buildCount').textContent=(n<5?`Shop 1 · ${n} / 9`:n<8?`Shop 2 · ${n} / 9`:n===8?'Shop 3 · VTS':'Complete')+' · '+camName+' view';document.querySelector('#buildLabel').textContent=build[n-1][0]+' — '+build[n-1][1];document.querySelector('.other-visual').className='other-visual cam-'+cam+(n===9?' road-ready':'');document.querySelector('#buildBus').style.marginTop=n===9?'-10px':'0';document.querySelectorAll('.bp').forEach(x=>x.classList.toggle('on',+x.dataset.bp<=n));window.updateThreeBuild?.(n)}}),{rootMargin:'-38% 0px -38% 0px'});buildEls.forEach(x=>buildObserver.observe(x));
+const opStates=[['PART PREPARATION','Measure · cut · verify'],['FRAME ASSEMBLY','Match · join · torque check'],['STRUCTURE LINE','Add shell · align · grind'],['PANEL LINE','Fit · seal · inspect'],['CHASSIS ASSEMBLY','Install systems · connect · test'],['PAINT LINE','Prepare · coat · bake · cool'],['TRIM LINE','Fit cabin · connect · inspect'],['VTS QUALITY GATE','Test · calibrate · verify'],['ROAD RELEASE','Quality gate passed · journey begins']];const operationObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;const n=+e.target.dataset.build,op=opStates[n-1],hud=document.querySelector('#opHud');document.querySelector('#opName').textContent=op[0];document.querySelector('#opAction').textContent=op[1];hud.classList.remove('pulse');void hud.offsetWidth;hud.classList.add('pulse');}),{rootMargin:'-38% 0px -38% 0px'});buildEls.forEach(x=>operationObserver.observe(x));
+
+const shops=[['SHOP 1','Foundation & body structure',[['Machine Shop','CNC plywood cutting — programmed floor/panel shapes. CNC fiber laser — sheet profiles. Vertical drilling — component holes. Shearing — straight sheet cuts. CNC cubing fixture — holds/checks body geometry; report notes 7–15 m range and under-20-minute setup, pending confirmation. Roll forming — long profiles. CNC press brake — programmed bends. Roof/shoulder panel forming — shaped panels. 3-roller bending — curves material. Tube cutting — length. Single-axis tube bending — tube angles.'],['Frame Assembly','1. Flitch matching. 2. Cross-member assembly, valve and bracket fitment. 3. Cross members, radiator/engine mounting brackets and L-clamps. 4. Remaining operations and VIN marking. 5. Air tank and torquing.'],['Structure Line','Shell add-ons; shell add-ons with wheel-hump fitment; further shell add-ons; shell add-ons with passenger footstep fitment; body alignment and grinding. Station grouping to confirm.'],['Panel Line','Stretch/mudguard panels; body wiring, wiper and skirt panel; roof-centre panel and flap door; front/rear FRP; bumper, plywood and outer panels; aluminium beading, FOP/head/tail lamp bezels, driver and emergency doors.']]],['SHOP 2','Chassis assembly → Paint Line → Trim Line',[['Chassis Assembly Line','Axle installation; EATS / traction motor; steering box and drag link; battery; engine, CSO cable and radiator; FES / chiller, cowl and UJ; propeller shaft, greasing and fluid fill; ECOS test; front, rear and spare wheels; flashing and troubleshooting; chassis offtrack. Fuel tank is shown as a configuration-dependent assembly item and must be confirmed for the bus model.'],['Paint Line','Preparation 01 and 02; robotic painting booth; baking oven; cooling booth (report says minimum 15 minutes); manual top coat. Source-reported settings: EV 55°C/55 min, diesel 80°C/30 min. Confirm units, vehicle applicability and current SOP.'],['Trim Line','See My Department’s stage story: eight physical assembly stages plus Stage 9 final electrical, lamp and wiper checkpoint. The painted body receives interior and exterior fitment.']]],['SHOP 3','Vehicle testing & release',[['VTS Shop','1. Air leak and wheel alignment. 2. Lock-to-lock and smoke test. 3. MBT and ABS calibration. 4. Chassis PDI and quality gate.']]]];// Report-complete shop disclosures are authored in the semantic HTML.
+const factorValues={a:88,oa:82,p:92,q:97,u:65};function calc(){for(const input of document.querySelectorAll('[data-factor]')){const k=input.dataset.factor;factorValues[k]=+input.value;document.querySelector(`[data-value="${k}"]`).value=input.value+'%'}const oee=factorValues.a*factorValues.p*factorValues.q/10000;document.querySelector('#oeeOut').textContent=oee.toFixed(1)+'%';document.querySelector('#ooeOut').textContent=(factorValues.oa*factorValues.p*factorValues.q/10000).toFixed(1)+'%';document.querySelector('#teepOut').textContent=(oee*factorValues.u/100).toFixed(1)+'%'}document.querySelectorAll('[data-factor]').forEach(x=>x.addEventListener('input',calc));
+document.querySelector('#hamb').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-expanded')!=='true';e.currentTarget.setAttribute('aria-expanded',on);document.querySelector('#links').classList.toggle('open',on)});document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('#links').classList.remove('open');document.querySelector('#hamb').setAttribute('aria-expanded','false')}));document.querySelector('#motion').addEventListener('click',e=>{const r=document.body.classList.toggle('reduce');e.currentTarget.setAttribute('aria-pressed',r);e.currentTarget.textContent=r?'Motion: reduced':'Motion: on'});const revealObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.card,.banner,.pillar,.project').forEach(x=>{x.classList.add('reveal');revealObserver.observe(x)});window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('#progress').style.width=(max?scrollY/max*100:0)+'%'},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('#links').classList.remove('open');document.querySelector('#hamb').setAttribute('aria-expanded','false')}});if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('reduce');document.querySelector('#motion').textContent='Motion: reduced';document.querySelector('#motion').setAttribute('aria-pressed','true')}</script><script type="module" src="./scene3d.js"></script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
